@@ -8,6 +8,7 @@ const EFFECT_FOR_EVENT = {
   [GAME_EVENTS.doubleJump]: 'jump',
   [GAME_EVENTS.seed]: 'seed',
   [GAME_EVENTS.checkpoint]: 'seed',
+  [GAME_EVENTS.extraLife]: 'seed',
   [GAME_EVENTS.stomp]: 'stomp',
   [GAME_EVENTS.bounce]: 'jump',
   [GAME_EVENTS.bossSlam]: 'stomp',

@@ -5,6 +5,7 @@ import {
   EMBER_SIZE,
   GOAL_SIZE,
   GROUND_Y,
+  HEART_SIZE,
   HOPPER_SIZE,
   MOTH_SIZE,
   SEED_SIZE,
@@ -42,6 +43,7 @@ export function instantiateLevel(def, theme) {
     solids: def.solids.map(instantiateSolid),
     spikes: def.spikes.map((s) => ({ x: s.x, y: GROUND_Y - SPIKE_HEIGHT, w: s.w, h: SPIKE_HEIGHT })),
     seeds: def.seeds.map(([x, y]) => ({ x, y, w: SEED_SIZE, h: SEED_SIZE, taken: false })),
+    hearts: (def.hearts ?? []).map(([x, y]) => ({ x, y, w: HEART_SIZE, h: HEART_SIZE, taken: false })),
     beetles: def.beetles.map((b) => ({
       ...b, y: GROUND_Y - BEETLE_SIZE.h, ...BEETLE_SIZE, dir: 1, dead: false,
     })),

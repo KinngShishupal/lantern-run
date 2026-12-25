@@ -1,4 +1,5 @@
 import { View } from 'react-native';
+import Svg, { Path } from 'react-native-svg';
 
 import { COLORS } from '../../../constants';
 import { GlowOrb } from '../primitives';
@@ -14,6 +15,22 @@ export function Seed({ S, seed }) {
       glowColor={COLORS.glowSoft}
       coreColor={COLORS.glow}
     />
+  );
+}
+
+/** An extra life. */
+export function Heart({ S, heart }) {
+  return (
+    <View style={{ position: 'absolute', left: S(heart.x), top: S(heart.y) }}>
+      <Svg width={S(heart.w)} height={S(heart.h)} viewBox="0 0 24 24">
+        <Path
+          d="M12 21 C5 15.5 2 12 2 8 a5 5 0 0 1 10 -2 a5 5 0 0 1 10 2 C22 12 19 15.5 12 21 Z"
+          fill={COLORS.hp}
+          stroke={COLORS.paper}
+          strokeWidth={1.5}
+        />
+      </Svg>
+    </View>
   );
 }
 

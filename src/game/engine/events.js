@@ -5,6 +5,7 @@ export const GAME_EVENTS = {
   jump: 'jump',
   doubleJump: 'doubleJump',
   seed: 'seed',
+  extraLife: 'extraLife',
   checkpoint: 'checkpoint',
   stomp: 'stomp',
   bounce: 'bounce',

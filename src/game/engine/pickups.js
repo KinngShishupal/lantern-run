@@ -20,3 +20,13 @@ export function collectSeeds(g, emit) {
     emit(GAME_EVENTS.seed);
   }
 }
+
+/** Hearts give an extra life. Once taken they stay gone until the stage restarts. */
+export function collectHearts(g, emit) {
+  for (const heart of g.level.hearts) {
+    if (heart.taken || !overlaps(g.player, heart)) continue;
+    heart.taken = true;
+    g.lives += 1;
+    emit(GAME_EVENTS.extraLife);
+  }
+}

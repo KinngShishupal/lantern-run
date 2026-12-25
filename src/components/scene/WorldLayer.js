@@ -5,7 +5,7 @@ import { Boss, Shockwave } from './entities/Boss';
 import { FirePatch, LavaGlow, Particles } from './entities/Effects';
 import { Bat, Beetle, Ember, Hopper, Moth, Shot, Spitter } from './entities/Enemies';
 import { ThornWheel, Vent } from './entities/Obstacles';
-import { Checkpoint, GoalFlag, Seed } from './entities/Pickups';
+import { Checkpoint, GoalFlag, Heart, Seed } from './entities/Pickups';
 import { Player } from './entities/Player';
 import { Solid, Spikes } from './entities/Terrain';
 
@@ -29,6 +29,7 @@ export function WorldLayer({ S, level, player, camX, viewWidth }) {
       {level.checkpoints.map((c, i) => visible(c) && <Checkpoint key={`cp${i}`} S={S} checkpoint={c} />)}
       {goal && visible(goal) && <GoalFlag S={S} goal={goal} />}
       {level.seeds.map((s, i) => !s.taken && visible(s) && <Seed key={`seed${i}`} S={S} seed={s} />)}
+      {level.hearts.map((h, i) => !h.taken && visible(h) && <Heart key={`heart${i}`} S={S} heart={h} />)}
       {level.spitters.map((e, i) => alive(e) && <Spitter key={`spitter${i}`} S={S} spitter={e} />)}
       {level.beetles.map((e, i) => alive(e) && <Beetle key={`beetle${i}`} S={S} beetle={e} />)}
       {level.hoppers.map((e, i) => alive(e) && <Hopper key={`hopper${i}`} S={S} hopper={e} />)}

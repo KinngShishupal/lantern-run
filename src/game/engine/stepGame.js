@@ -19,7 +19,7 @@ import {
 import { GAME_EVENTS } from './events';
 import { createPlayer } from './gameState';
 import { bounceOnMushrooms, updateTerrain, updateVents, updateWheels } from './obstacles';
-import { collectSeeds, updateCheckpoints } from './pickups';
+import { collectHearts, collectSeeds, updateCheckpoints } from './pickups';
 import { applyPlayerInput, movePlayer, updateMovers } from './player';
 
 function hurtPlayer(g, emit) {
@@ -77,6 +77,7 @@ export function stepGame(g, input, dt, emit) {
 
   updateCheckpoints(g, emit);
   collectSeeds(g, emit);
+  collectHearts(g, emit);
 
   const hit =
     updateBeetles(g, dt, emit) ||

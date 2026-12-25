@@ -13,6 +13,7 @@ export const BEETLE_SIZE = { w: 28, h: 26 };
 export const MOTH_SIZE = { w: 30, h: 22 };
 export const EMBER_SIZE = { w: 22, h: 22 };
 export const SEED_SIZE = 16;
+export const HEART_SIZE = 22;
 export const SHOT_SIZE = 16;
 export const SPIKE_HEIGHT = 14;
 export const CHECKPOINT_SIZE = { w: 16, h: 60 };
