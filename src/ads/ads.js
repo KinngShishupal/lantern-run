@@ -8,7 +8,7 @@ import { isRunningInExpoGo } from 'expo';
 import { useSyncExternalStore } from 'react';
 import { Alert, Platform } from 'react-native';
 
-import { AD_UNITS } from './config';
+import { AD_UNITS, USE_TEST_ADS } from './config';
 
 const RETRY_MS = 30000;
 
@@ -30,7 +30,7 @@ export const adsLibrary = loadLibrary();
 export function adUnitId(format) {
   const { TestIds } = adsLibrary;
   const testId = format === 'rewarded' ? TestIds.REWARDED : TestIds.BANNER;
-  return __DEV__ ? testId : AD_UNITS[Platform.OS]?.[format] ?? testId;
+  return USE_TEST_ADS ? testId : AD_UNITS[Platform.OS]?.[format] ?? testId;
 }
 
 // `started`: ads may be requested. `video`: 'loading' | 'ready' | 'unavailable'

@@ -80,8 +80,8 @@ https://developers.google.com/admob/android/privacy/play-data-disclosure
 
 ## AdMob setup before release
 
-- Put your AdMob app ids in `app.json` and your ad unit ids in `src/ads/config.js`.
-  Until then every build shows Google's test ads and earns nothing
+- The Android app id (`app.json`) and ad unit ids (`src/ads/config.js`) are in
+- Only `production` builds show real ads; debug and `preview` builds use test ads
 - In AdMob, under Privacy & messaging, create a European regulations message. The
   game shows it at start-up where the law requires it
 
