@@ -113,7 +113,7 @@ const styles = StyleSheet.create({
   },
   playText: { color: COLORS.ink, fontSize: 11, fontWeight: '900', letterSpacing: 1 },
   lock: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
     backgroundColor: 'rgba(14, 11, 32, 0.68)',
     alignItems: 'center',
     justifyContent: 'center',

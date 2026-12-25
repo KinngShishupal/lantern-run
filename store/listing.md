@@ -42,13 +42,14 @@ Features
 • Stomp beetles, crickets, bats and spitting plants
 • Checkpoints, a first-play tutorial, and simple touch controls
 • Unlock each stage by clearing the one before it, and replay any stage you've opened
-• No ads, no in-app purchases, no internet needed
+• Out of lives? Watch a short video to carry on from your last checkpoint
+• No in-app purchases, and you can play offline (only ads need internet)
 
 ## Category and tags
 
 - App or game: Game
 - Category: Action (or Adventure)
-- Contains ads: No
+- Contains ads: **Yes** (Google AdMob: an optional rewarded video and a banner)
 - In-app purchases: No
 
 ## Content rating questionnaire (IARC)
@@ -60,18 +61,32 @@ chat, or location sharing. Expect an "Everyone" / PEGI 3–7 style rating.
 ## Target audience
 
 Suggested: 13 and over. If you include under-13s, Play applies the Families
-policy, which needs extra declarations. It's doable (the app has no ads or
-data collection), but pick the age group deliberately.
+policy, which needs extra declarations. With AdMob in the app
+that also means child-directed ad settings, which the game does not set up, so
+don't include under-13s without changing that first.
 
 ## Data safety form
 
-- Does your app collect or share any required user data types? **No**
-- Is all user data encrypted in transit? **Not applicable** (the app sends no data)
-- Do you provide a way for users to request deletion? **Not applicable**; uninstalling
-  the app or clearing its storage removes everything
+The game itself collects nothing, but the Google Mobile Ads SDK does, and you must
+declare it. Check these against Google's current disclosure page before submitting:
+https://developers.google.com/admob/android/privacy/play-data-disclosure
+
+- Does your app collect or share any required user data types? **Yes**, through AdMob:
+  approximate location (from the IP address), app interactions, diagnostics, and
+  device or other IDs (including the advertising ID)
+- Purposes: advertising or marketing, analytics, fraud prevention
+- Is all user data encrypted in transit? **Yes**
+- Advertising ID declaration: **Yes**, used for advertising
+
+## AdMob setup before release
+
+- Put your AdMob app ids in `app.json` and your ad unit ids in `src/ads/config.js`.
+  Until then every build shows Google's test ads and earns nothing
+- In AdMob, under Privacy & messaging, create a European regulations message. The
+  game shows it at start-up where the law requires it
 
 What the app stores, only on the device: stages unlocked, which story scenes were
-shown, and whether the tutorial was seen. Nothing leaves the device.
+shown, and whether the tutorial was seen. This never leaves the device.
 
 ## Privacy policy
 
@@ -80,16 +95,23 @@ page or a GitHub Gist) and paste its link into Play Console.
 
 > **Lantern Run: Privacy Policy**
 >
-> Lantern Run does not collect, store on any server, or share any personal
-> information.
+> Lantern Run does not ask for your name, email or any account, and we do not run
+> any servers that store information about you.
 >
 > The game saves a small amount of progress data on your device only: which
 > stages you've unlocked, which story scenes you've seen, and whether you've
-> completed the tutorial. This data never leaves your device, and you can delete
+> completed the tutorial. This progress never leaves your device, and you can delete
 > it at any time by clearing the app's storage or uninstalling the app.
 >
-> The game contains no ads, no analytics, no in-app purchases and no accounts,
-> and it does not need an internet connection.
+> The game shows ads from Google AdMob. To provide and measure ads and prevent
+> fraud, Google may collect and share information such as your IP address (which
+> can indicate your approximate location), your device's advertising ID, how you
+> interact with ads, and diagnostic information. Where the law requires it, the
+> game asks for your consent first. You can reset or delete your advertising ID in
+> your device settings. See how Google uses this information:
+> https://policies.google.com/technologies/partner-sites
+>
+> The game has no in-app purchases and can be played without an internet connection.
 >
 > If this policy changes, the updated version will be posted at this address.
 >

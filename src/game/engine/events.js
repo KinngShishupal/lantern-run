@@ -18,5 +18,6 @@ export const GAME_EVENTS = {
   hurt: 'hurt',
   stageCleared: 'stageCleared',
   gameOver: 'gameOver',
+  revived: 'revived',
   stageStarted: 'stageStarted',
 };

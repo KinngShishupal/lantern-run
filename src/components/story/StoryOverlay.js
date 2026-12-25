@@ -135,7 +135,7 @@ export function StoryOverlay({ worldIndex, kind, onDone }) {
 }
 
 const styles = StyleSheet.create({
-  root: { ...StyleSheet.absoluteFillObject, backgroundColor: COLORS.ink },
+  root: { ...StyleSheet.absoluteFill, backgroundColor: COLORS.ink },
   heroSpot: { position: 'absolute', left: '14%' },
   bossSpot: { position: 'absolute', right: '12%' },
   heading: {

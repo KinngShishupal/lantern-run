@@ -8,6 +8,8 @@ export const UNLOCK_ALL_STAGES = __DEV__ && true;
 
 export const START_LIVES = 3;
 export const RESPAWN_INVULNERABILITY = 1.5; // seconds
+/** After watching a video for an extra life: a little longer, to get your bearings. */
+export const REVIVE_INVULNERABILITY = 3;
 export const STAGE_BANNER_TIME = 2.2; // seconds
 export const BOSS_DEFEAT_DELAY = 1.6; // seconds before the stage clears
 

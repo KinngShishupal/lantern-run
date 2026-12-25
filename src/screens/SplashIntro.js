@@ -117,7 +117,7 @@ export function SplashIntro({ onDone }) {
 
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: COLORS.ink },
-  center: { ...StyleSheet.absoluteFillObject, alignItems: 'center', justifyContent: 'center' },
+  center: { ...StyleSheet.absoluteFill, alignItems: 'center', justifyContent: 'center' },
   stage: { width: 220, height: 170, alignItems: 'center', justifyContent: 'center' },
   rays: { position: 'absolute', width: 420, height: 420, alignItems: 'center', justifyContent: 'center' },
   rayArm: {

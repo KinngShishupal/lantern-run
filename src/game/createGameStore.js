@@ -6,7 +6,7 @@ import { START_LIVES } from '../constants';
 import { updateCamera } from './engine/camera';
 import { GAME_EVENTS } from './engine/events';
 import { createGame, createInput } from './engine/gameState';
-import { stepGame } from './engine/stepGame';
+import { revivePlayer, stepGame } from './engine/stepGame';
 
 /**
  * @param {{ onEvent?: (event: string) => void, startStage?: number }} options
@@ -66,6 +66,12 @@ export function createGameStore({ onEvent = () => {}, startStage = 0 } = {}) {
 
     nextStage: () => loadStage(game.stage + 1, game.score, game.lives),
     retryStage: () => loadStage(game.stage, game.stageStartScore, START_LIVES),
+    /** One more life after a game over, from the last checkpoint. */
+    revive() {
+      Object.assign(input, createInput()); // forget anything held when the game ended
+      revivePlayer(game, emit);
+      notify();
+    },
     startOver: () => loadStage(0, 0, START_LIVES),
   };
 }

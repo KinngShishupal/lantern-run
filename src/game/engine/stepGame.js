@@ -2,6 +2,7 @@ import {
   GAME_STATUS,
   PIT_DEPTH,
   RESPAWN_INVULNERABILITY,
+  REVIVE_INVULNERABILITY,
   SCORE,
 } from '../../constants';
 import { isLastStage } from '../levels/stages';
@@ -25,6 +26,22 @@ import { throwSparks, updateSparks } from './sparks';
 import { applyCurrents, applySwimInput, keepBelowSurface } from './swimming';
 import { updateStorm } from './storm';
 
+/** Puts the player back at the last checkpoint, briefly safe from harm. */
+function respawn(g, invulnerability) {
+  g.player = createPlayer(g.spawn);
+  g.player.invuln = invulnerability;
+  resetBossFight(g);
+}
+
+/** Continues a lost stage with one more life, keeping everything done so far. */
+export function revivePlayer(g, emit) {
+  if (g.status !== GAME_STATUS.over) return;
+  g.lives = 1;
+  g.status = GAME_STATUS.playing;
+  respawn(g, REVIVE_INVULNERABILITY);
+  emit(GAME_EVENTS.revived);
+}
+
 function hurtPlayer(g, emit) {
   g.lives -= 1;
   g.level.shots = [];
@@ -34,9 +51,7 @@ function hurtPlayer(g, emit) {
     return;
   }
   emit(GAME_EVENTS.hurt);
-  g.player = createPlayer(g.spawn);
-  g.player.invuln = RESPAWN_INVULNERABILITY;
-  resetBossFight(g);
+  respawn(g, RESPAWN_INVULNERABILITY);
 }
 
 function clearStage(g, emit) {

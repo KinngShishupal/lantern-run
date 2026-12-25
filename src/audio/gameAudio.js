@@ -22,10 +22,11 @@ const EFFECT_FOR_EVENT = {
 };
 
 const STOPS_MUSIC = new Set([GAME_EVENTS.stageCleared, GAME_EVENTS.gameOver]);
+const STARTS_MUSIC = new Set([GAME_EVENTS.stageStarted, GAME_EVENTS.revived]);
 
 export function handleGameEvent(event) {
   const effect = EFFECT_FOR_EVENT[event];
   if (effect) playEffect(effect);
   if (STOPS_MUSIC.has(event)) stopMusic();
-  if (event === GAME_EVENTS.stageStarted) restartMusic();
+  if (STARTS_MUSIC.has(event)) restartMusic();
 }

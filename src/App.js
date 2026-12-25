@@ -6,6 +6,7 @@ import * as SplashScreen from 'expo-splash-screen';
 import { useCallback, useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
+import { initAds } from './ads/ads';
 import { StoryOverlay } from './components/story/StoryOverlay';
 import { COLORS } from './constants';
 import { storyId } from './game/story';
@@ -31,6 +32,11 @@ export default function App() {
   useEffect(() => {
     if (progress.loaded) SplashScreen.hideAsync().catch(() => {});
   }, [progress.loaded]);
+
+  // After the intro, so a consent form never covers it
+  useEffect(() => {
+    if (introDone) initAds();
+  }, [introDone]);
 
   if (!progress.loaded) return <View style={styles.root} />;
   if (!introDone) return <SplashIntro onDone={finishIntro} />;

@@ -145,16 +145,6 @@ export function GameScreen({ startStage = 0, seenStories = [], onStorySeen, onSt
             onSkip={tutorial.skip}
           />
         )}
-
-        <StageOverlay
-          status={status}
-          stageIndex={game.stage}
-          score={game.score}
-          onNext={store.nextStage}
-          onRetry={store.retryStage}
-          onStartOver={store.startOver}
-          onExit={onExit}
-        />
       </View>
 
       <TouchControls
@@ -163,6 +153,17 @@ export function GameScreen({ startStage = 0, seenStories = [], onStorySeen, onSt
         sparks={game.sparks}
         highlight={tutorialStep?.highlight}
       />
+
+      {!story && (
+        <StageOverlay
+          game={game}
+          onNext={store.nextStage}
+          onRetry={store.retryStage}
+          onRevive={store.revive}
+          onStartOver={store.startOver}
+          onExit={onExit}
+        />
+      )}
 
       {story && <StoryOverlay key={storyId(story.worldIndex, story.kind)} {...story} onDone={finishStory} />}
     </View>
