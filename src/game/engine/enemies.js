@@ -1,6 +1,6 @@
 // Each update returns true when the player got hurt, so the step can stop.
 
-import { GRAVITY, GROUND_Y, JUMP_VELOCITY, SCORE, SHOT_SIZE, STOMP_BOUNCE } from '../../constants';
+import { GRAVITY, GROUND_Y, JUMP_VELOCITY, SCORE, SHOT_SIZE, STOMP_BOUNCE, WATER } from '../../constants';
 import { inset, isStomp, overlaps, patrol } from './collision';
 import { GAME_EVENTS } from './events';
 
@@ -9,7 +9,7 @@ const SPIKE_HITBOX = { dx: 4, top: 5, bottom: 0 };
 
 function stomp(g, enemy, points, emit) {
   enemy.dead = true;
-  g.player.vy = -JUMP_VELOCITY * STOMP_BOUNCE;
+  g.player.vy = -JUMP_VELOCITY * STOMP_BOUNCE * (g.level.water ? WATER.stompBounce : 1);
   g.score += points;
   emit(GAME_EVENTS.stomp);
 }
@@ -33,20 +33,21 @@ export function updateBeetles(g, dt, emit) {
   return false;
 }
 
-/** Moths float along and can be stomped; embers bob up and down and can't. */
+/** Moths and fish wander along and can be stomped; embers and jellyfish bob up and down and can't. */
 export function updateFlyers(g, dt, emit) {
   const p = g.player;
   for (const f of g.level.flyers) {
     if (f.dead) continue;
-    if (f.kind === 'moth') {
-      f.t += dt;
+    const stompable = f.kind === 'moth' || f.kind === 'fish';
+    f.t += dt;
+    if (stompable) {
       patrol(f, 'x', dt, f.w);
       f.y = f.baseY + Math.sin(f.t * 3) * f.amp;
     } else {
       patrol(f, 'y', dt);
     }
     if (!overlaps(p, inset(f, 3))) continue;
-    if (f.kind === 'moth' && isStomp(p, f, STOMP_TOLERANCE)) stomp(g, f, SCORE.moth, emit);
+    if (stompable && isStomp(p, f, STOMP_TOLERANCE)) stomp(g, f, SCORE[f.kind], emit);
     else if (p.invuln <= 0) return true;
   }
   return false;

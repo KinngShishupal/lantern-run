@@ -3,6 +3,7 @@ import { View } from 'react-native';
 import { COLORS } from '../../../constants';
 import { Triangle } from '../primitives';
 import { CrumbleLedge, Mushroom } from './Obstacles';
+import { Coral } from './Water';
 
 const SPIKE_TOOTH_WIDTH = 14;
 
@@ -10,6 +11,7 @@ const SPIKE_TOOTH_WIDTH = 14;
 export function Solid({ S, solid, mossColor }) {
   const { kind } = solid;
   if (kind === 'crumble') return <CrumbleLedge S={S} solid={solid} />;
+  if (kind === 'coral') return <Coral S={S} solid={solid} />;
   if (kind === 'mushroom') return <Mushroom S={S} solid={solid} />;
   return (
     <View

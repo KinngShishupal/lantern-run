@@ -40,6 +40,17 @@ export const COLORS = {
   plantMouth: '#E4572E',
   thorn: '#B6E07A',
 
+  // Underwater
+  bubble: '#BFE9F5',
+  waterLight: 'rgba(191, 233, 245, 0.10)',
+  waterTint: 'rgba(38, 120, 170, 0.14)',
+  coral: '#C75C7A',
+  coralDark: '#8E3B58',
+  fish: '#FF9F5A',
+  fishDark: '#C7652B',
+  jelly: 'rgba(226, 150, 235, 0.85)',
+  jellyGlow: 'rgba(226, 150, 235, 0.22)',
+
   // Hero
   heroSkin: '#FFD8B5',
   heroBlush: '#F4978E',

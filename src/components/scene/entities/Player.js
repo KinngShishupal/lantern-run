@@ -8,7 +8,7 @@
 import { View } from 'react-native';
 import Svg, { Circle, Defs, Ellipse, G, Line, Path, RadialGradient, Rect, Stop } from 'react-native-svg';
 
-import { COLORS, SPARK } from '../../../constants';
+import { COLORS, SPARK, WATER } from '../../../constants';
 
 const CANVAS = { w: 60, h: 64 };
 const HITBOX_ORIGIN = { x: 17, y: 20 };
@@ -42,7 +42,11 @@ function getPose(p) {
   const swing = walking ? Math.sin(phase) : 0;
 
   let legs;
-  if (walking) legs = { front: { dx: swing * 5, dy: 0 }, back: { dx: -swing * 5, dy: 0 } };
+  if (p.swimming && !p.onGround) {
+    // Legs kick back with each stroke, then drift together
+    const kick = Math.sin((p.strokeTimer / WATER.strokeRepeat) * Math.PI);
+    legs = { front: { dx: -1 + kick * 5, dy: -kick * 2 }, back: { dx: -3 - kick * 4, dy: 0 } };
+  } else if (walking) legs = { front: { dx: swing * 5, dy: 0 }, back: { dx: -swing * 5, dy: 0 } };
   else if (p.onGround) legs = { front: { dx: 2, dy: 0 }, back: { dx: -2, dy: 0 } };
   else if (p.vy < 0) legs = { front: { dx: 4, dy: -3 }, back: { dx: -3, dy: -1 } }; // rising: knee up
   else legs = { front: { dx: 2.5, dy: 0.5 }, back: { dx: -2.5, dy: 0.5 } }; // falling: legs dangle
@@ -58,6 +62,7 @@ function getPose(p) {
     bob: walking ? -Math.abs(Math.sin(phase)) * 1.2 : 0,
     lanternAngle,
     gliding: !!p.gliding,
+    lean: p.swimming && !p.onGround ? clamp(speed * 0.12, 0, 22) : 0, // tips forward to swim
     hand: getHand(p),
     hasLantern: !(p.throwTimer > 0),
   };
@@ -246,7 +251,9 @@ export function Player({ S, player }) {
         <G transform={flip}>
           {/* warm light around the lantern */}
           {pose.hasLantern && <Circle cx={HAND.x} cy={HAND.y + 9} r={18} fill="url(#heroLanternGlow)" />}
-          <Hero pose={pose} />
+          <G transform={`rotate(${pose.lean}, ${CENTER_X}, 34)`}>
+            <Hero pose={pose} />
+          </G>
         </G>
       </Svg>
     </View>

@@ -45,11 +45,22 @@ export const STORIES = [
     intro: [
       { art: 'hero', text: 'Heat pours out of cracks in the ground, and embers drift up like angry fireflies.' },
       { art: 'boss', text: 'At the bottom of the hollow waits the Ember King, blazing with every seed he has stolen.' },
-      { art: 'lanternDark', text: 'This is the last of the light. Bring it home, Lantern Keeper.' },
+      { art: 'lanternDark', text: 'This must be the last of the light. Bring it home, Lantern Keeper.' },
     ],
     outro: [
       { art: 'seeds', text: 'The Ember King sputters and goes out, and a flood of seeds pours free.' },
-      { art: 'lanternLit', text: 'You carry them up Hollow Hill, and the Great Lantern blazes brighter than ever.' },
+      { art: 'lanternDark', text: 'You carry them up Hollow Hill, but the Great Lantern only flickers. Its brightest seed is still missing.' },
+      { art: 'hero', text: 'Far below, something is glowing at the bottom of Moonwater Lake.' },
+    ],
+  },
+  {
+    intro: [
+      { art: 'hero', text: 'You take a deep breath and dive. Down here your little lantern burns on, and jellyfish drift by like slow stars.' },
+      { art: 'boss', text: 'In the deepest dark hangs another light, warm and golden. It is a lure, and it has teeth behind it.' },
+    ],
+    outro: [
+      { art: 'seeds', text: 'The Abyss Angler sinks into the gloom, and the brightest seed of all floats up into your hands.' },
+      { art: 'lanternLit', text: 'You carry it up Hollow Hill, and the Great Lantern blazes brighter than ever.' },
       { art: 'hero', text: 'The valley sleeps safe tonight, all thanks to one small lantern. The end.' },
     ],
   },

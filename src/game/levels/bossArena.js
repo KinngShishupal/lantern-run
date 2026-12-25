@@ -63,6 +63,13 @@ const ARENA_FEATURES = {
     ambient: { colors: [COLORS.ember, COLORS.glow] },
     vents: [480, 685, 890].map((x, i) => ({ x, offset: i * 0.8, dormant: true })),
   }),
+  // Underwater: swim over the angler and sink onto it. No currents here: a
+  // rising one would hold the player above a boss they need to drop onto.
+  deep: () => ({
+    solids: [ledge(220), ledge(1030)],
+    water: true,
+    ambient: { colors: [COLORS.bubble] },
+  }),
 };
 
 /** A flat arena with the world's boss and its arena features. */
@@ -81,6 +88,7 @@ export function buildBossArena(world) {
     flyers: [],
     vents: features.vents ?? [],
     lava: features.lava,
+    water: features.water,
     ambient: features.ambient,
     goalX: null,
     boss: createBoss(world.boss, width),

@@ -41,6 +41,29 @@ function Hills({ r, color, baseY, count, minR, maxR }) {
   });
 }
 
+/** Moonlight and bubbles, in place of the stars and moon underwater. */
+function Underwater({ r }) {
+  return (
+    <>
+      {[40, 130, 250, 330].map((x) => (
+        <Path key={x} d={`M ${x} 0 L ${x + 34} 0 L ${x - 46} ${SCENE.h} L ${x - 100} ${SCENE.h} Z`} fill={COLORS.bubble} opacity={0.08} />
+      ))}
+      {Array.from({ length: 16 }, (_, i) => (
+        <Circle
+          key={i}
+          cx={r() * SCENE.w}
+          cy={r() * SCENE.groundY}
+          r={2 + r() * 4}
+          stroke={COLORS.bubble}
+          strokeWidth={1}
+          fill="none"
+          opacity={0.5}
+        />
+      ))}
+    </>
+  );
+}
+
 /** The Great Lantern on its hill; `lit` blazes, unlit is a cold husk. */
 function GreatLantern({ lit, halo }) {
   const x = 200;
@@ -73,7 +96,7 @@ function GreatLantern({ lit, halo }) {
 
 /**
  * @param {object} props
- * @param {object} props.theme      world theme (sky, hillFar, hillNear, moss)
+ * @param {object} props.theme      world theme (sky, hillFar, hillNear, moss, underwater)
  * @param {number} [props.seed]     varies the stars and hills
  * @param {number} [props.seedGlows] glowing seeds scattered on the ground
  * @param {'lanternLit' | 'lanternDark'} [props.feature]
@@ -88,6 +111,7 @@ export function Scenery({ theme, seed = 1, seedGlows = 0, feature, menace = fals
   const moonX = 60 + r() * 280;
   const moonY = 30 + r() * 30;
   const { groundY } = SCENE;
+  const underwater = theme.underwater && !feature; // the lantern's hill is on dry land
   return (
     <Svg
       style={[StyleSheet.absoluteFill, style]}
@@ -118,9 +142,9 @@ export function Scenery({ theme, seed = 1, seedGlows = 0, feature, menace = fals
       </Defs>
 
       <Rect x={0} y={0} width={SCENE.w} height={SCENE.h} fill={url('sky')} />
-      <Stars r={r} count={40} />
+      {underwater ? <Underwater r={r} /> : <Stars r={r} count={40} />}
       {menace && <Rect x={0} y={groundY * 0.35} width={SCENE.w} height={groundY * 0.65} fill={url('menace')} />}
-      {!feature && (
+      {!feature && !underwater && (
         <>
           <Circle cx={moonX} cy={moonY} r={34} fill={url('moonGlow')} />
           <Circle cx={moonX} cy={moonY} r={15} fill={COLORS.paper} />

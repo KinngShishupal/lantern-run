@@ -5,13 +5,13 @@ import { COLORS } from '../../constants';
 const FADE_OUT_TIME = 0.5;
 
 /** Stage title that fades out at the start of a stage. */
-export function StageTitleBanner({ stage, timeLeft, isBoss, isFinal }) {
+export function StageTitleBanner({ stage, timeLeft, isFinal }) {
   const opacity = Math.max(0, Math.min(1, timeLeft / FADE_OUT_TIME));
   return (
     <View pointerEvents="none" style={[styles.banner, { opacity }]}>
       <Text style={[styles.small, isFinal && styles.final]}>{isFinal ? 'FINAL BOSS' : stage.label}</Text>
       <Text style={styles.big}>{stage.name}</Text>
-      {isBoss && <Text style={styles.hint}>Jump on its head</Text>}
+      {stage.hint && <Text style={styles.hint}>{stage.hint}</Text>}
     </View>
   );
 }

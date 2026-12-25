@@ -8,12 +8,14 @@ import {
   BOSS_DEFEAT_DELAY,
   BOSS_STOMP_BOUNCE,
   COLORS,
+  FISH_SIZE,
   GRAVITY,
   GROUND_Y,
   JUMP_VELOCITY,
   MOTH_SIZE,
   SCORE,
   SHOT_SIZE,
+  WATER,
 } from '../../constants';
 import { BOSS_SPAWN_MARGIN } from '../levels/bossArena';
 import { inset, isStomp, overlaps } from './collision';
@@ -53,7 +55,7 @@ const SPREAD_ANGLES = [-0.3, 0, 0.3];
 const BURST_COUNT = 10;
 const BURST_SPEED = 190;
 const DEFAULT_SHOT_SPEED = 220;
-const MINION_SPEED = { beetle: 95, moth: 85 };
+const MINION_SPEED = { beetle: 95, moth: 85, fish: 70 };
 
 const FIRE_PATCH = { w: 36, h: 18, life: 2.5, spacing: 44 };
 const FIRE_COLORS = [COLORS.ember, COLORS.glow, COLORS.flameCore];
@@ -123,9 +125,10 @@ function fireShots(g, b, type, bossCenter) {
     }
     case 'burst': {
       const cy = b.y + b.h / 2 - SHOT_SIZE / 2;
+      const burstSpeed = b.burstSpeed ?? BURST_SPEED;
       for (let i = 0; i < BURST_COUNT; i++) {
         const a = (i / BURST_COUNT) * Math.PI * 2;
-        fire(sx, cy, Math.cos(a) * BURST_SPEED, Math.sin(a) * BURST_SPEED);
+        fire(sx, cy, Math.cos(a) * burstSpeed, Math.sin(a) * burstSpeed);
       }
       break;
     }
@@ -149,6 +152,10 @@ function shoot(g, b, bossCenter, rage, dt) {
   if (!b.shootEvery || b.mode === 'stunned') return;
   b.shootTimer -= dt;
   if (b.shootTimer > 0) return;
+  // Point-blank shots can't be dodged at swimming speed, so some bosses wait
+  const p = g.player;
+  const distance = Math.hypot(p.x + p.w / 2 - bossCenter, p.y + p.h / 2 - (b.y + b.h / 2));
+  if (b.holdFireRange && distance < b.holdFireRange) return;
   b.shootTimer = b.shootEvery / rage;
   const types = Array.isArray(b.shot) ? b.shot : [b.shot];
   fireShots(g, b, types[b.shotIndex % types.length], bossCenter);
@@ -162,16 +169,17 @@ function spawnMinions(g, b, rage, dt) {
   if (b.minionTimer > 0) return;
   b.minionTimer = m.every / rage;
 
-  const pool = m.kind === 'moth' ? g.level.flyers : g.level.beetles;
+  const flies = m.kind !== 'beetle';
+  const pool = flies ? g.level.flyers : g.level.beetles;
   if (pool.filter((e) => !e.dead).length >= m.max) return;
   const x = b.x + b.w / 2 - 15;
   const dir = g.player.x < x ? -1 : 1;
   const speed = MINION_SPEED[m.kind];
   const { width } = g.level;
-  if (m.kind === 'moth') {
+  if (flies) {
     const baseY = 190 + Math.round(Math.random() * 70);
     pool.push({
-      kind: 'moth', x, y: baseY, baseY, amp: 30, ...MOTH_SIZE,
+      kind: m.kind, x, y: baseY, baseY, amp: 30, ...(m.kind === 'fish' ? FISH_SIZE : MOTH_SIZE),
       min: 40, max: width - 40, speed, dir, t: 0, dead: false,
     });
   } else {
@@ -191,7 +199,7 @@ function moveFlyer(g, b, toward, rage, dt) {
       if (b.swoopTimer <= 0) b.mode = 'dive';
       break;
     case 'dive':
-      b.y += FLY.diveSpeed * dt;
+      b.y += (b.diveSpeed ?? FLY.diveSpeed) * dt;
       b.x += toward * b.speed * 0.5 * dt;
       if (b.y >= GROUND_Y - b.h) {
         b.y = GROUND_Y - b.h;
@@ -205,7 +213,7 @@ function moveFlyer(g, b, toward, rage, dt) {
       if (b.restTimer <= 0) b.mode = 'rise';
       break;
     default: // 'rise'
-      b.y -= FLY.riseSpeed * dt;
+      b.y -= (b.riseSpeed ?? FLY.riseSpeed) * dt;
       if (b.y <= b.hoverY) {
         b.y = b.hoverY;
         b.mode = 'hover';
@@ -325,14 +333,25 @@ function explode(g, b) {
   flash(g, COLORS.paper, 0.6, 0.85);
 }
 
+/**
+ * Is the player coming down on the boss's head? Underwater the boss can also
+ * float up into a player above it, so there what counts is closing speed.
+ */
+function landsOnHead(g, b) {
+  const p = g.player;
+  if (!g.level.water) return isStomp(p, b, STOMP_TOLERANCE);
+  const rising = b.mode === 'rise' ? b.riseSpeed ?? FLY.riseSpeed : 0;
+  return isStomp({ ...p, vy: p.vy + rising }, b, STOMP_TOLERANCE);
+}
+
 /** Stomping the top hurts the boss; touching its side hurts the player. */
 function resolveContact(g, b, emit) {
   const p = g.player;
   if (!overlaps(p, b)) return false;
 
-  if (!isStomp(p, b, STOMP_TOLERANCE)) return b.hurt <= 0 && p.invuln <= 0;
+  if (!landsOnHead(g, b)) return b.hurt <= 0 && p.invuln <= 0;
 
-  p.vy = -JUMP_VELOCITY * BOSS_STOMP_BOUNCE;
+  p.vy = -JUMP_VELOCITY * BOSS_STOMP_BOUNCE * (g.level.water ? WATER.stompBounce : 1);
   if (b.hurt > 0) return false;
   b.hp -= 1;
   b.hurt = HURT_COOLDOWN;

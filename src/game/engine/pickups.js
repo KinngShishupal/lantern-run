@@ -1,11 +1,15 @@
-import { SCORE, SPARK } from '../../constants';
+import { GROUND_Y, SCORE, SPARK } from '../../constants';
 import { overlaps } from './collision';
 import { GAME_EVENTS } from './events';
 
-/** Lights a checkpoint lantern and moves the respawn point to it. */
+/**
+ * Lights a checkpoint lantern and moves the respawn point to it. Underwater,
+ * swimming past at any depth counts.
+ */
 export function updateCheckpoints(g, emit) {
   for (const cp of g.level.checkpoints) {
-    if (cp.lit || !overlaps(g.player, cp)) continue;
+    const zone = g.level.water ? { ...cp, y: 0, h: GROUND_Y } : cp;
+    if (cp.lit || !overlaps(g.player, zone)) continue;
     cp.lit = true;
     g.spawn = { x: cp.x - 4, y: cp.y };
     emit(GAME_EVENTS.checkpoint);

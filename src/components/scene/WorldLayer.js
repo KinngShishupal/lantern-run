@@ -8,9 +8,19 @@ import { ThornWheel, Vent } from './entities/Obstacles';
 import { Checkpoint, GoalFlag, Heart, Seed } from './entities/Pickups';
 import { Player, ThrownLantern } from './entities/Player';
 import { Solid, Spikes } from './entities/Terrain';
+import { Current, Fish, Jelly } from './entities/Water';
 
 /** A wheel's whole swing, so its chain doesn't pop out at the screen edge. */
 const wheelBounds = (w) => ({ x: w.cx - w.radius - w.w, w: (w.radius + w.w) * 2 });
+
+function Flyer({ S, flyer }) {
+  switch (flyer.kind) {
+    case 'moth': return <Moth S={S} moth={flyer} />;
+    case 'fish': return <Fish S={S} fish={flyer} />;
+    case 'jelly': return <Jelly S={S} jelly={flyer} />;
+    default: return <Ember S={S} ember={flyer} />;
+  }
+}
 
 /** Everything that scrolls with the camera, culled to what's on screen. */
 export function WorldLayer({ S, level, player, camX, viewWidth }) {
@@ -20,6 +30,7 @@ export function WorldLayer({ S, level, player, camX, viewWidth }) {
 
   return (
     <View style={{ position: 'absolute', left: 0, top: 0, transform: [{ translateX: -S(camX) }] }}>
+      {level.currents.map((c, i) => visible(c) && <Current key={`current${i}`} S={S} current={c} />)}
       {level.vents.map((v, i) => visible(v) && <Vent key={`vent${i}`} S={S} vent={v} />)}
       {level.solids.map((s, i) => visible(s) && (
         <Solid key={`solid${i}`} S={S} solid={s} mossColor={level.theme.moss} />
@@ -34,12 +45,7 @@ export function WorldLayer({ S, level, player, camX, viewWidth }) {
       {level.beetles.map((e, i) => alive(e) && <Beetle key={`beetle${i}`} S={S} beetle={e} />)}
       {level.hoppers.map((e, i) => alive(e) && <Hopper key={`hopper${i}`} S={S} hopper={e} />)}
       {level.bats.map((e, i) => alive(e) && <Bat key={`bat${i}`} S={S} bat={e} />)}
-      {level.flyers.map((f, i) => {
-        if (!alive(f)) return null;
-        return f.kind === 'moth'
-          ? <Moth key={`flyer${i}`} S={S} moth={f} />
-          : <Ember key={`flyer${i}`} S={S} ember={f} />;
-      })}
+      {level.flyers.map((f, i) => alive(f) && <Flyer key={`flyer${i}`} S={S} flyer={f} />)}
       {level.wheels.map((w, i) => visible(wheelBounds(w)) && <ThornWheel key={`wheel${i}`} S={S} wheel={w} />)}
       {boss && !boss.dead && <Boss S={S} boss={boss} />}
       {level.firePatches.map((f, i) => <FirePatch key={`fire${i}`} S={S} patch={f} />)}

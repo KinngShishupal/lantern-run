@@ -2,6 +2,7 @@ import { View } from 'react-native';
 
 import { COLORS } from '../../../constants';
 import { Triangle } from '../primitives';
+import { AnglerBody } from './Water';
 
 function Wing({ S, boss, side }) {
   return (
@@ -39,6 +40,12 @@ function FlyingBody({ S, boss }) {
       />
     </>
   );
+}
+
+/** Each boss's body, by its look or how it moves. */
+function Body({ S, boss }) {
+  if (boss.look === 'angler') return <AnglerBody S={S} boss={boss} />;
+  return boss.type === 'fly' ? <FlyingBody S={S} boss={boss} /> : <GroundBody S={S} boss={boss} />;
 }
 
 function GroundBody({ S, boss }) {
@@ -253,7 +260,7 @@ export function Boss({ S, boss }) {
     >
       {boss.enraged && <RageAura S={S} boss={boss} />}
       {boss.mode === 'charge' && <DustTrail S={S} boss={boss} />}
-      {boss.type === 'fly' ? <FlyingBody S={S} boss={boss} /> : <GroundBody S={S} boss={boss} />}
+      <Body S={S} boss={boss} />
       {boss.look === 'ember' && <MoltenCracks S={S} boss={boss} />}
       {boss.look === 'ember' ? <FlameCrown S={S} boss={boss} /> : <Crown S={S} boss={boss} />}
       <Eyes S={S} boss={boss} />

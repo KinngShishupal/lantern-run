@@ -20,6 +20,19 @@ export const COYOTE_TIME = 0.1;
 /** How early a jump press is remembered before landing (seconds). */
 export const JUMP_BUFFER_TIME = 0.12;
 
+/** Swimming, in underwater stages. */
+export const WATER = {
+  moveSpeed: 190,
+  acceleration: 7,
+  gravity: 480,
+  sinkSpeed: 130,
+  strokeVelocity: 230, // each stroke rises about 55
+  strokeRepeat: 0.4, // seconds between strokes while jump is held
+  currentSpeed: 220,
+  surfaceY: 10,
+  stompBounce: 0.55, // stomps bounce less than in air
+};
+
 /** Upward bounce after stomping, as a fraction of JUMP_VELOCITY. */
 export const STOMP_BOUNCE = 0.6;
 export const BOSS_STOMP_BOUNCE = 0.75;

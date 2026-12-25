@@ -17,6 +17,8 @@ export function createPlayer(spawn) {
     springing: false, // rising from a mushroom bounce
     glideReady: false, // jump was pressed in mid-air and is still held
     gliding: false,
+    swimming: false,
+    strokeTimer: 0, // seconds until a held jump strokes again
     throwTimer: 0, // seconds until the next throw; drives the arm swing
     invuln: 0,
   };

@@ -42,7 +42,7 @@ function hitEnemy(g, s, emit) {
   const { beetles, flyers, hoppers, bats, spitters } = g.level;
   const targets = [
     [beetles, SCORE.beetle],
-    [flyers, SCORE.moth],
+    [flyers], // moths, fish and jellyfish score by kind
     [hoppers, SCORE.hopper],
     [bats, SCORE.bat],
     [spitters, SCORE.spitter],
@@ -51,7 +51,7 @@ function hitEnemy(g, s, emit) {
     const enemy = enemies.find((e) => !e.dead && e.kind !== 'ember' && overlaps(s, e));
     if (!enemy) continue;
     enemy.dead = true;
-    g.score += points;
+    g.score += points ?? SCORE[enemy.kind];
     emit(GAME_EVENTS.sparkHit);
     return true;
   }

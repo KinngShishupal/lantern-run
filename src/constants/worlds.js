@@ -5,11 +5,15 @@
 //   slam     true                      landing sends shockwaves along the ground
 //   jumpAim  true                      jumps leap toward the player
 //   shot     'aim' | 'spread' | 'rain' | 'burst', or a list used in turn
-//   minions  { kind: 'beetle' | 'moth', every, max }
+//   minions  { kind: 'beetle' | 'moth' | 'fish', every, max }
 //   phase2   overrides merged in when the boss drops to half health
 //   phase3   { at, banner, ...overrides } a final phase at `at` hp
 //   fireTrail true                     charges leave burning ground behind
-//   look     'ember'                    fiery art, embers and meteors
+//   look     'ember' | 'angler'         fiery art, embers and meteors, or a deep-sea fish
+//   diveSpeed, riseSpeed, burstSpeed    slower dives, climbs and bursts, e.g. underwater
+//   holdFireRange                       won't shoot while the player is this close
+//
+// `water: true` makes every stage in the world a swimming stage.
 
 export const WORLDS = [
   {
@@ -67,6 +71,21 @@ export const WORLDS = [
         at: 2, banner: 'unleashes the inferno!',
         speed: 130, shootEvery: 1.2, fireTrail: true,
         charge: { every: 3, windup: 0.55, speed: 460 },
+      },
+    },
+  },
+  {
+    name: 'Moonwater Lake',
+    arena: 'deep',
+    water: true,
+    theme: { sky: '#0F3D5C', hillFar: '#164E70', hillNear: '#1E6185', moss: '#E3CE94', underwater: true },
+    boss: {
+      name: 'Abyss Angler', type: 'fly', color: '#4A8FA3', dark: '#1D4254', look: 'angler',
+      w: 96, h: 58, hp: 6, speed: 70, hoverY: 110, swoopEvery: 3.6, diveSpeed: 210, riseSpeed: 120,
+      shootEvery: 3, shot: 'aim', shotSpeed: 140, holdFireRange: 190,
+      phase2: {
+        swoopEvery: 3, slam: true, shootEvery: 3.2, shot: ['spread', 'burst'], burstSpeed: 120,
+        minions: { kind: 'fish', every: 6, max: 2 },
       },
     },
   },

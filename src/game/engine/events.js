@@ -5,6 +5,7 @@ export const GAME_EVENTS = {
   jump: 'jump',
   doubleJump: 'doubleJump',
   glide: 'glide',
+  swim: 'swim',
   throwSpark: 'throwSpark',
   sparkHit: 'sparkHit',
   seed: 'seed',

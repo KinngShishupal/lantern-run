@@ -3,10 +3,12 @@ import {
   BEETLE_SIZE,
   CHECKPOINT_SIZE,
   EMBER_SIZE,
+  FISH_SIZE,
   GOAL_SIZE,
   GROUND_Y,
   HEART_SIZE,
   HOPPER_SIZE,
+  JELLY_SIZE,
   MOTH_SIZE,
   SEED_SIZE,
   SPIKE_HEIGHT,
@@ -30,6 +32,13 @@ function instantiateSolid(s) {
   return { ...s, dir: 1 };
 }
 
+const FLYER_SIZES = { moth: MOTH_SIZE, fish: FISH_SIZE, ember: EMBER_SIZE, jelly: JELLY_SIZE };
+
+function instantiateFlyer(f, i) {
+  const base = { ...f, ...FLYER_SIZES[f.kind], dir: 1, t: i * 1.3, dead: false };
+  return f.baseY != null ? { ...base, x: f.min, y: f.baseY } : { ...base, y: f.y ?? f.min };
+}
+
 /** Turns a level definition into fresh, mutable game objects. */
 export function instantiateLevel(def, theme) {
   const { goalX } = def;
@@ -47,11 +56,7 @@ export function instantiateLevel(def, theme) {
     beetles: def.beetles.map((b) => ({
       ...b, y: GROUND_Y - BEETLE_SIZE.h, ...BEETLE_SIZE, dir: 1, dead: false,
     })),
-    flyers: def.flyers.map((f, i) =>
-      f.kind === 'moth'
-        ? { ...f, x: f.min, y: f.baseY, ...MOTH_SIZE, dir: 1, t: i * 1.3, dead: false }
-        : { ...f, y: f.min, ...EMBER_SIZE, dir: 1, dead: false }
-    ),
+    flyers: def.flyers.map(instantiateFlyer),
     hoppers: (def.hoppers ?? []).map((h, i) => ({
       ...h, y: GROUND_Y - HOPPER_SIZE.h, ...HOPPER_SIZE,
       dir: 1, vx: 0, vy: 0, onGround: true, timer: 0.5 + i * 0.4, dead: false,
@@ -83,6 +88,8 @@ export function instantiateLevel(def, theme) {
     particles: [],
     ambient: def.ambient ?? null,
     lava: !!def.lava,
+    water: !!def.water,
+    currents: (def.currents ?? []).map((c) => ({ ...c, t: 0 })),
     hillsFar: makeHills(def.width, 150, 520, 200, 70, 2),
     hillsNear: makeHills(def.width, 350, 560, 150, 40, 3),
   };

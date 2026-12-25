@@ -26,6 +26,8 @@ export const SPARK = {
 export const SCORE = {
   seed: 10,
   moth: 30,
+  fish: 30,
+  jelly: 40,
   beetle: 50,
   hopper: 40,
   bat: 40,
