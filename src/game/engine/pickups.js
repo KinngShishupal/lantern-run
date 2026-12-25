@@ -1,4 +1,4 @@
-import { SCORE } from '../../constants';
+import { SCORE, SPARK } from '../../constants';
 import { overlaps } from './collision';
 import { GAME_EVENTS } from './events';
 
@@ -12,11 +12,13 @@ export function updateCheckpoints(g, emit) {
   }
 }
 
+/** Seeds score points and refill the lantern's sparks. */
 export function collectSeeds(g, emit) {
   for (const seed of g.level.seeds) {
     if (seed.taken || !overlaps(g.player, seed)) continue;
     seed.taken = true;
     g.score += SCORE.seed;
+    g.sparks = Math.min(SPARK.max, g.sparks + 1);
     emit(GAME_EVENTS.seed);
   }
 }

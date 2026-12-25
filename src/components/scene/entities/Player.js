@@ -8,7 +8,7 @@
 import { View } from 'react-native';
 import Svg, { Circle, Defs, Ellipse, G, Line, Path, RadialGradient, Rect, Stop } from 'react-native-svg';
 
-import { COLORS } from '../../../constants';
+import { COLORS, SPARK } from '../../../constants';
 
 const CANVAS = { w: 60, h: 64 };
 const HITBOX_ORIGIN = { x: 17, y: 20 };
@@ -17,8 +17,22 @@ const HIP_Y = 42;
 const FOOT_Y = 50;
 const HAND = { x: 41, y: 35 };
 
+const SHOULDER = { x: 33, y: 34 };
+const ARM_LENGTH = 9;
+/** Arm angles at the start and end of a throw, in radians (0 = forward, negative = up). */
+const THROW_ARC = { from: -1.9, to: 0.7 };
+
 const STRIDE = 0.18; // walk-cycle radians per world unit travelled
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+
+/** Where the front hand is: holding the lantern out, or swinging through a throw. */
+function getHand(p) {
+  if (!(p.throwTimer > 0)) return HAND;
+  const progress = 1 - p.throwTimer / SPARK.cooldown;
+  const swing = Math.min(1, progress * 2); // whip through, then hold the follow-through
+  const angle = THROW_ARC.from + (THROW_ARC.to - THROW_ARC.from) * swing;
+  return { x: SHOULDER.x + Math.cos(angle) * ARM_LENGTH, y: SHOULDER.y + Math.sin(angle) * ARM_LENGTH };
+}
 
 /** Limb angles and offsets for the current frame. */
 function getPose(p) {
@@ -43,6 +57,9 @@ function getPose(p) {
     legs,
     bob: walking ? -Math.abs(Math.sin(phase)) * 1.2 : 0,
     lanternAngle,
+    gliding: !!p.gliding,
+    hand: getHand(p),
+    hasLantern: !(p.throwTimer > 0),
   };
 }
 
@@ -66,9 +83,10 @@ function Leg({ dx, dy }) {
   );
 }
 
-function Lantern({ angle }) {
+/** The lantern itself, hanging from HAND. */
+function LanternShape() {
   return (
-    <G rotation={angle} origin={`${HAND.x}, ${HAND.y}`}>
+    <>
       {/* handle */}
       <Path
         d={`M ${HAND.x - 3} ${HAND.y + 4} Q ${HAND.x} ${HAND.y - 2} ${HAND.x + 3} ${HAND.y + 4}`}
@@ -93,7 +111,59 @@ function Lantern({ angle }) {
       <Ellipse cx={HAND.x} cy={HAND.y + 10.5} rx={1.6} ry={2.4} fill={COLORS.lanternFlame} />
       {/* base */}
       <Rect x={HAND.x - 4} y={HAND.y + 13.5} width={8} height={2} rx={1} fill={COLORS.lanternMetal} />
+    </>
+  );
+}
+
+function Lantern({ angle }) {
+  return (
+    <G rotation={angle} origin={`${HAND.x}, ${HAND.y}`}>
+      <LanternShape />
     </G>
+  );
+}
+
+/** Side of the thrown lantern's square drawing, in canvas and world units. */
+const THROWN = { canvas: 18, size: 26, glow: 44 };
+
+/** The lantern flying through the air, spinning around its middle. */
+export function ThrownLantern({ S, spark }) {
+  const cx = spark.x + spark.w / 2;
+  const cy = spark.y + spark.h / 2;
+  const box = (size) => ({
+    position: 'absolute', left: S(cx - size / 2), top: S(cy - size / 2), width: S(size), height: S(size),
+  });
+  return (
+    <>
+      <View style={[box(THROWN.glow), { borderRadius: S(THROWN.glow / 2), backgroundColor: COLORS.glowSoft }]} />
+      <View style={[box(THROWN.size), { transform: [{ rotate: `${spark.angle}rad` }] }]}>
+        <Svg
+          width="100%"
+          height="100%"
+          viewBox={`${HAND.x - THROWN.canvas / 2} ${HAND.y - 1} ${THROWN.canvas} ${THROWN.canvas}`}
+        >
+          <LanternShape />
+        </Svg>
+      </View>
+    </>
+  );
+}
+
+/** The cloak spread wide like a parachute while gliding. */
+function SpreadCloak() {
+  return (
+    <>
+      <Path
+        d="M 24 31 Q 8 25 2 38 Q 11 36 16 42 Q 23 37 30 44 Q 37 37 44 42 Q 49 36 58 38 Q 52 25 36 31 Z"
+        fill={COLORS.heroCloak}
+      />
+      <Path
+        d="M 25 32 Q 18 34 16 42 M 35 32 Q 42 34 44 42"
+        stroke={COLORS.heroCloakDark}
+        strokeWidth={1}
+        fill="none"
+      />
+    </>
   );
 }
 
@@ -108,6 +178,7 @@ function Hero({ pose }) {
           x1={27} y1={35} x2={24} y2={40}
           stroke={COLORS.heroCloakDark} strokeWidth={3.5} strokeLinecap="round"
         />
+        {pose.gliding && <SpreadCloak />}
         {/* cloak */}
         <Path d="M 24.5 32 Q 30 29.5 35.5 32 L 38 44 Q 30 46 22 44 Z" fill={COLORS.heroCloak} />
         <Path d="M 30 32 L 30 44.8" stroke={COLORS.heroCloakDark} strokeWidth={1} />
@@ -136,11 +207,11 @@ function Hero({ pose }) {
 
         {/* front arm reaching out with the lantern */}
         <Line
-          x1={33} y1={34} x2={HAND.x} y2={HAND.y}
+          x1={SHOULDER.x} y1={SHOULDER.y} x2={pose.hand.x} y2={pose.hand.y}
           stroke={COLORS.heroCloak} strokeWidth={3.5} strokeLinecap="round"
         />
-        <Circle cx={HAND.x} cy={HAND.y} r={1.8} fill={COLORS.heroSkin} />
-        <Lantern angle={pose.lanternAngle} />
+        <Circle cx={pose.hand.x} cy={pose.hand.y} r={1.8} fill={COLORS.heroSkin} />
+        {pose.hasLantern && <Lantern angle={pose.lanternAngle} />}
       </G>
 
       <Leg {...pose.legs.front} />
@@ -174,7 +245,7 @@ export function Player({ S, player }) {
         </Defs>
         <G transform={flip}>
           {/* warm light around the lantern */}
-          <Circle cx={HAND.x} cy={HAND.y + 9} r={18} fill="url(#heroLanternGlow)" />
+          {pose.hasLantern && <Circle cx={HAND.x} cy={HAND.y + 9} r={18} fill="url(#heroLanternGlow)" />}
           <Hero pose={pose} />
         </G>
       </Svg>

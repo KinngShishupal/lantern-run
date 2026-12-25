@@ -3,6 +3,8 @@ import {
   AIR_JUMPS,
   COYOTE_TIME,
   DOUBLE_JUMP_VELOCITY,
+  GLIDE_BRAKING,
+  GLIDE_FALL_SPEED,
   GRAVITY,
   JUMP_BUFFER_TIME,
   JUMP_VELOCITY,
@@ -37,7 +39,8 @@ export function applyPlayerInput(p, input, dt, emit) {
   if (p.onGround) p.airJumps = AIR_JUMPS;
   p.coyote = p.onGround ? COYOTE_TIME : p.coyote - dt;
   p.jumpBuffer = jumpPressed ? JUMP_BUFFER_TIME : p.jumpBuffer - dt;
-  if (p.jumpBuffer > 0 && p.coyote > 0) {
+  const groundJump = p.jumpBuffer > 0 && p.coyote > 0;
+  if (groundJump) {
     p.vy = -JUMP_VELOCITY;
     p.jumpBuffer = 0;
     p.coyote = 0;
@@ -56,6 +59,25 @@ export function applyPlayerInput(p, input, dt, emit) {
   const shortHop = p.vy < 0 && !input.jump && !p.springing;
   const gravity = shortHop ? GRAVITY * SHORT_HOP_GRAVITY_MULTIPLIER : GRAVITY;
   p.vy = Math.min(MAX_FALL_SPEED, p.vy + gravity * dt);
+  glide(p, input, jumpPressed && !groundJump, dt, emit);
+}
+
+/**
+ * Pressing jump in mid-air and holding it spreads the cloak to fall slowly.
+ * Holding on from a ground jump doesn't count, so normal jumps feel the same,
+ * and a buffered jump gets its chance to land first.
+ */
+function glide(p, input, pressedInAir, dt, emit) {
+  if (p.onGround || !input.jump) p.glideReady = false;
+  else if (pressedInAir) p.glideReady = true;
+
+  const wasGliding = p.gliding;
+  p.gliding = p.glideReady && p.jumpBuffer <= 0 && p.vy > 0;
+  if (!p.gliding) return;
+  if (p.vy > GLIDE_FALL_SPEED) {
+    p.vy += (GLIDE_FALL_SPEED - p.vy) * Math.min(1, GLIDE_BRAKING * dt);
+  }
+  if (!wasGliding) emit(GAME_EVENTS.glide);
 }
 
 /** Integrates velocity one axis at a time, resolving against solids. */

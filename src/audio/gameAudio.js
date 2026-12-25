@@ -6,6 +6,8 @@ import { playEffect, restartMusic, stopMusic } from './sounds';
 const EFFECT_FOR_EVENT = {
   [GAME_EVENTS.jump]: 'jump',
   [GAME_EVENTS.doubleJump]: 'jump',
+  [GAME_EVENTS.throwSpark]: 'jump',
+  [GAME_EVENTS.sparkHit]: 'stomp',
   [GAME_EVENTS.seed]: 'seed',
   [GAME_EVENTS.checkpoint]: 'seed',
   [GAME_EVENTS.extraLife]: 'seed',

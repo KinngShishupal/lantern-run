@@ -156,6 +156,7 @@ export function GameScreen({ startStage = 0, seenStories = [], onStorySeen, onSt
       <TouchControls
         screenWidth={width}
         onInputChange={store.setInput}
+        sparks={game.sparks}
         highlight={tutorialStep?.highlight}
       />
 

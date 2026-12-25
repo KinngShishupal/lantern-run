@@ -10,6 +10,10 @@ export const JUMP_VELOCITY = 640;
 export const AIR_JUMPS = 1;
 export const DOUBLE_JUMP_VELOCITY = 580;
 export const MAX_FALL_SPEED = 900;
+/** Cloak glide: press and hold jump in mid-air to sink at this speed. */
+export const GLIDE_FALL_SPEED = 120;
+/** How quickly the cloak brakes a faster fall (per second). */
+export const GLIDE_BRAKING = 14;
 
 /** Grace period to still jump after walking off a ledge (seconds). */
 export const COYOTE_TIME = 0.1;

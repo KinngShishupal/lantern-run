@@ -77,6 +77,7 @@ export function instantiateLevel(def, theme) {
     goal: goalX != null ? { x: goalX, y: GROUND_Y - GOAL_SIZE.h, ...GOAL_SIZE } : null,
     boss: def.boss,
     shots: [],
+    sparks: [],
     shockwaves: [],
     firePatches: [],
     particles: [],

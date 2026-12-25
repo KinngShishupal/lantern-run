@@ -11,10 +11,12 @@ const KEY_TO_CONTROL = {
   ArrowUp: 'jump',
   w: 'jump',
   ' ': 'jump',
+  x: 'throw',
+  f: 'throw',
 };
 
 /**
- * Arrow keys / WASD / space to play, Enter to continue (web only).
+ * Arrow keys / WASD / space to play, X or F to throw, Enter to continue (web only).
  * Keys are ignored while `pausedRef.current` is truthy, e.g. during a story.
  */
 export function useKeyboardControls(store, pausedRef) {

@@ -21,6 +21,7 @@ import { createPlayer } from './gameState';
 import { bounceOnMushrooms, updateTerrain, updateVents, updateWheels } from './obstacles';
 import { collectHearts, collectSeeds, updateCheckpoints } from './pickups';
 import { applyPlayerInput, movePlayer, updateMovers } from './player';
+import { throwSparks, updateSparks } from './sparks';
 
 function hurtPlayer(g, emit) {
   g.lives -= 1;
@@ -78,6 +79,8 @@ export function stepGame(g, input, dt, emit) {
   updateCheckpoints(g, emit);
   collectSeeds(g, emit);
   collectHearts(g, emit);
+  throwSparks(g, input, dt, emit);
+  updateSparks(g, dt, emit);
 
   const hit =
     updateBeetles(g, dt, emit) ||

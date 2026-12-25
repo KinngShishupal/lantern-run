@@ -7,5 +7,5 @@ export const MIN_GAME_HEIGHT = 200;
 export const TOUCH_ZONES = {
   leftEnd: 0.22,
   rightEnd: 0.44,
-  jumpStart: 0.6,
+  jumpStart: 0.58, // up to the throw pad, see TouchControls
 };

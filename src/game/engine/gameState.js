@@ -1,4 +1,4 @@
-import { AIR_JUMPS, GAME_STATUS, PLAYER_SIZE, STAGE_BANNER_TIME } from '../../constants';
+import { AIR_JUMPS, GAME_STATUS, PLAYER_SIZE, SPARK, STAGE_BANNER_TIME } from '../../constants';
 import { buildStage } from '../levels/stages';
 
 export function createPlayer(spawn) {
@@ -15,6 +15,9 @@ export function createPlayer(spawn) {
     jumpBuffer: 0,
     airJumps: AIR_JUMPS,
     springing: false, // rising from a mushroom bounce
+    glideReady: false, // jump was pressed in mid-air and is still held
+    gliding: false,
+    throwTimer: 0, // seconds until the next throw; drives the arm swing
     invuln: 0,
   };
 }
@@ -30,6 +33,7 @@ export function createGame(stageIndex, score, lives) {
     score,
     stageStartScore: score,
     lives,
+    sparks: SPARK.start,
     status: GAME_STATUS.playing,
     banner: STAGE_BANNER_TIME,
     bossDown: 0, // countdown after a boss is beaten
@@ -38,4 +42,6 @@ export function createGame(stageIndex, score, lives) {
   };
 }
 
-export const createInput = () => ({ left: false, right: false, jump: false, jumpHeldLast: false });
+export const createInput = () => ({
+  left: false, right: false, jump: false, throw: false, jumpHeldLast: false, throwHeldLast: false,
+});

@@ -6,7 +6,7 @@ import { FirePatch, LavaGlow, Particles } from './entities/Effects';
 import { Bat, Beetle, Ember, Hopper, Moth, Shot, Spitter } from './entities/Enemies';
 import { ThornWheel, Vent } from './entities/Obstacles';
 import { Checkpoint, GoalFlag, Heart, Seed } from './entities/Pickups';
-import { Player } from './entities/Player';
+import { Player, ThrownLantern } from './entities/Player';
 import { Solid, Spikes } from './entities/Terrain';
 
 /** A wheel's whole swing, so its chain doesn't pop out at the screen edge. */
@@ -45,6 +45,7 @@ export function WorldLayer({ S, level, player, camX, viewWidth }) {
       {level.firePatches.map((f, i) => <FirePatch key={`fire${i}`} S={S} patch={f} />)}
       {level.shockwaves.map((w, i) => <Shockwave key={`wave${i}`} S={S} wave={w} />)}
       {level.shots.map((s, i) => <Shot key={`shot${i}`} S={S} shot={s} />)}
+      {level.sparks.map((s, i) => <ThrownLantern key={`spark${i}`} S={S} spark={s} />)}
       <Player S={S} player={player} />
       <Particles S={S} particles={level.particles} />
     </View>
