@@ -33,8 +33,8 @@ export const WORLDS = [
     theme: { sky: '#1E3946', hillFar: '#28495A', hillNear: '#335D6E', moss: '#8DBF6A' },
     boss: {
       name: 'Bog Toad', type: 'ground', color: '#5E9E6B', dark: '#34603E',
-      w: 90, h: 64, hp: 5, speed: 60, jumpEvery: 2.0, jumpPower: 760, slam: true,
-      phase2: { jumpEvery: 1.5, jumpAim: true, shootEvery: 2.4, shot: 'spread', shotSpeed: 220 },
+      w: 90, h: 64, hp: 4, speed: 60, jumpEvery: 2.6, jumpPower: 760, slam: true,
+      phase2: { jumpEvery: 2.1, jumpAim: true, shootEvery: 3.2, shot: 'spread', shotSpeed: 180 },
     },
   },
   {

@@ -3,7 +3,7 @@ import { Pressable, ScrollView, StatusBar, StyleSheet, Text, View } from 'react-
 import { HeroFigure } from '../components/art/Figures';
 import { NightSky } from '../components/levelSelect/NightSky';
 import { StageCard } from '../components/levelSelect/StageCard';
-import { COLORS, WORLDS } from '../constants';
+import { COLORS, UNLOCK_ALL_STAGES, WORLDS } from '../constants';
 import { STAGES } from '../game/levels/stages';
 import { storyId } from '../game/story';
 
@@ -34,7 +34,7 @@ export function LevelSelectScreen({ unlocked, seenStories, onSelect, onStory }) 
 
         {WORLDS.map((world, w) => {
           const stages = stagesByWorld[w];
-          const open = stages[0].index <= unlocked;
+          const open = UNLOCK_ALL_STAGES || stages[0].index <= unlocked;
           const hasStory = seenStories.includes(storyId(w, 'intro'));
           return (
             <View key={world.name} style={styles.world}>
@@ -54,7 +54,7 @@ export function LevelSelectScreen({ unlocked, seenStories, onSelect, onStory }) 
                     key={index}
                     stage={stage}
                     index={index}
-                    locked={index > unlocked}
+                    locked={!UNLOCK_ALL_STAGES && index > unlocked}
                     isNext={index === unlocked}
                     cleared={index < unlocked}
                     onSelect={onSelect}

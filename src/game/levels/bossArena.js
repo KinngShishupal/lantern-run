@@ -36,12 +36,15 @@ function createBoss(cfg, arenaWidth) {
 
 const ledge = (x, kind = 'ledge') => ({ x, y: 250, w: 150, h: 16, kind });
 
+/** Extra lives, a jump above the left and right ledges every arena has. */
+const DEFAULT_HEARTS = [[284, 170], [1094, 170]];
+
 /** Each world's arena adds its own twist to the fight. */
 const ARENA_FEATURES = {
   // Two safe ledges to escape the charge
   garden: () => ({ solids: [ledge(220), ledge(1030)] }),
   // Ledges crumble under you, so you can't wait out the shockwaves
-  // forever. Hearts float above two of them, a jump away.
+  // forever. The hearts are above the middle and right ones.
   marsh: () => ({
     solids: [ledge(220, 'crumble'), ledge(620, 'crumble'), ledge(1030, 'crumble')],
     hearts: [[684, 170], [1094, 170]],
@@ -73,7 +76,7 @@ export function buildBossArena(world) {
     solids: [{ x: 0, y: GROUND_Y, w: width, h: GROUND_THICKNESS, kind: 'ground' }, ...features.solids],
     spikes: [],
     seeds: [[280, 220], [320, 220], [1090, 220], [1130, 220]],
-    hearts: features.hearts ?? [],
+    hearts: features.hearts ?? DEFAULT_HEARTS,
     beetles: [],
     flyers: [],
     vents: features.vents ?? [],

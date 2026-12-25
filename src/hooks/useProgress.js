@@ -35,7 +35,8 @@ export function useProgress() {
     // STAGES.length means every stage, final boss included, is cleared
     const next = Math.min(index + 1, STAGES.length);
     setUnlocked((current) => {
-      if (next <= current) return current;
+      // Clearing a stage that isn't unlocked yet (UNLOCK_ALL_STAGES) doesn't count
+      if (next <= current || index > current) return current;
       saveUnlockedStage(next);
       return next;
     });

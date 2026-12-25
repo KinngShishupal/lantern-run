@@ -1,5 +1,11 @@
 // Game rules: lives, timers and scoring.
 
+/**
+ * TEMPORARY, for testing: every stage can be played from the level select.
+ * Set to false to restore normal unlocking. Never applies to release builds.
+ */
+export const UNLOCK_ALL_STAGES = __DEV__ && true;
+
 export const START_LIVES = 3;
 export const RESPAWN_INVULNERABILITY = 1.5; // seconds
 export const STAGE_BANNER_TIME = 2.2; // seconds
