@@ -2,6 +2,7 @@ import { View } from 'react-native';
 
 import { COLORS } from '../../../constants';
 import { Triangle } from '../primitives';
+import { CrowBody } from './Storm';
 import { AnglerBody } from './Water';
 
 function Wing({ S, boss, side }) {
@@ -45,6 +46,7 @@ function FlyingBody({ S, boss }) {
 /** Each boss's body, by its look or how it moves. */
 function Body({ S, boss }) {
   if (boss.look === 'angler') return <AnglerBody S={S} boss={boss} />;
+  if (boss.look === 'crow') return <CrowBody S={S} boss={boss} />;
   return boss.type === 'fly' ? <FlyingBody S={S} boss={boss} /> : <GroundBody S={S} boss={boss} />;
 }
 

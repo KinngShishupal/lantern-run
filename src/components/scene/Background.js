@@ -1,6 +1,7 @@
 import { View } from 'react-native';
 
 import { COLORS, GROUND_Y } from '../../constants';
+import { StormClouds } from './entities/Storm';
 import { LightRays } from './entities/Water';
 
 const STAR_FIELD_WIDTH = 1000;
@@ -51,13 +52,18 @@ function HillLayer({ S, hills, camX, parallax, rise, color }) {
   );
 }
 
+/** What fills the sky: stars, moonlit water or storm clouds. */
+function Sky({ S, level, screenWidth }) {
+  if (level.water) return <LightRays S={S} screenWidth={screenWidth} />;
+  if (level.storm) return <StormClouds S={S} screenWidth={screenWidth} />;
+  return <Stars S={S} screenWidth={screenWidth} />;
+}
+
 export function Background({ S, level, camX, screenWidth }) {
   const { theme } = level;
   return (
     <>
-      {level.water
-        ? <LightRays S={S} screenWidth={screenWidth} />
-        : <Stars S={S} screenWidth={screenWidth} />}
+      <Sky S={S} level={level} screenWidth={screenWidth} />
       <HillLayer S={S} hills={level.hillsFar} camX={camX} parallax={0.25} rise={0.55} color={theme.hillFar} />
       <HillLayer S={S} hills={level.hillsNear} camX={camX} parallax={0.5} rise={0.4} color={theme.hillNear} />
     </>

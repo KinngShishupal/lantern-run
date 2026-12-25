@@ -23,6 +23,7 @@ import { collectHearts, collectSeeds, updateCheckpoints } from './pickups';
 import { applyPlayerInput, movePlayer, updateMovers } from './player';
 import { throwSparks, updateSparks } from './sparks';
 import { applyCurrents, applySwimInput, keepBelowSurface } from './swimming';
+import { updateStorm } from './storm';
 
 function hurtPlayer(g, emit) {
   g.lives -= 1;
@@ -62,15 +63,16 @@ export function stepGame(g, input, dt, emit) {
   }
 
   const p = g.player;
-  const { solids, spikes, goal, width, water, currents } = g.level;
+  const { solids, spikes, goal, width, water, currents, storm } = g.level;
 
+  if (storm) updateStorm(storm, dt);
   updateMovers(solids, p, dt);
   updateTerrain(solids, p, dt);
   if (water) {
     applySwimInput(p, input, dt, emit);
     applyCurrents(p, currents, dt);
   } else {
-    applyPlayerInput(p, input, dt, emit);
+    applyPlayerInput(p, input, dt, emit, storm);
   }
   movePlayer(p, solids, width, dt);
   if (water) keepBelowSurface(p);

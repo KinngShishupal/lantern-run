@@ -1,5 +1,5 @@
-// Lantern Run — a 20-stage platformer in React Native (Expo).
-// 5 worlds, each with 3 levels and a boss. Collect glowing seeds, stomp
+// Lantern Run — a 24-stage platformer in React Native (Expo).
+// 6 worlds, each with 3 levels and a boss. Collect glowing seeds, stomp
 // beetles and moths, dodge spikes and embers, and beat each world's boss.
 
 import * as SplashScreen from 'expo-splash-screen';

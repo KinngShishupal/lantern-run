@@ -63,6 +63,13 @@ const ARENA_FEATURES = {
     ambient: { colors: [COLORS.ember, COLORS.glow] },
     vents: [480, 685, 890].map((x, i) => ({ x, offset: i * 0.8, dormant: true })),
   }),
+  // Mushrooms reach the crow, and lightning joins in once it's enraged
+  peak: () => ({
+    solids: [ledge(220), ledge(1030), ...[430, 900].map((x) => ({
+      x, y: GROUND_Y - MUSHROOM_SIZE.h, ...MUSHROOM_SIZE, kind: 'mushroom',
+    }))],
+    vents: [570, 685, 800].map((x, i) => ({ kind: 'bolt', x, offset: i, dormant: true })),
+  }),
   // Underwater: swim over the angler and sink onto it. No currents here: a
   // rising one would hold the player above a boss they need to drop onto.
   deep: () => ({

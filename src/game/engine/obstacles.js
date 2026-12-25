@@ -1,5 +1,5 @@
 // Terrain that reacts or runs on a timer: crumbling ledges, bounce mushrooms,
-// flame vents and thorn wheels. Hazard updates return true when the player
+// flame vents, lightning and thorn wheels. Hazard updates return true when the player
 // got hurt, so the step can stop.
 
 import {
@@ -17,6 +17,8 @@ const CRUMBLE = { shakeTime: 0.45, respawnTime: 3 };
 const SQUASH_RECOVERY = 6; // per second
 /** Vent cycle, in seconds: idle, then a warning flicker, then fire. */
 export const VENT_CYCLE = { period: 2.4, warn: 0.5, fire: 0.9 };
+/** Lightning works like a vent, with a longer warning and a short strike from the sky. */
+export const BOLT_CYCLE = { period: 3, warn: 1, fire: 0.3 };
 const FLAME_HITBOX_DX = 6;
 const WHEEL_HITBOX_INSET = 6;
 
@@ -84,15 +86,18 @@ export function updateVents(g, dt) {
       v.phase = 'idle';
       continue;
     }
-    v.t = (v.t + dt) % VENT_CYCLE.period;
-    const fireStart = VENT_CYCLE.period - VENT_CYCLE.fire;
-    v.phase = v.t >= fireStart ? 'fire' : v.t >= fireStart - VENT_CYCLE.warn ? 'warn' : 'idle';
+    const bolt = v.kind === 'bolt';
+    const cycle = bolt ? BOLT_CYCLE : VENT_CYCLE;
+    const height = bolt ? GROUND_Y : FLAME_HEIGHT;
+    v.t = (v.t + dt) % cycle.period;
+    const fireStart = cycle.period - cycle.fire;
+    v.phase = v.t >= fireStart ? 'fire' : v.t >= fireStart - cycle.warn ? 'warn' : 'idle';
     if (v.phase !== 'fire' || p.invuln > 0) continue;
     const flame = {
       x: v.x + FLAME_HITBOX_DX,
-      y: GROUND_Y - FLAME_HEIGHT,
+      y: GROUND_Y - height,
       w: v.w - FLAME_HITBOX_DX * 2,
-      h: FLAME_HEIGHT,
+      h: height,
     };
     if (overlaps(p, flame)) hurt = true;
   }

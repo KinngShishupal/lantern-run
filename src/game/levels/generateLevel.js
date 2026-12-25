@@ -26,19 +26,23 @@ const CHUNK_UNLOCKS = [
   [9, ['lift', 'spikes', 'crumbleBridge']],
   [10, ['vents', 'batCave', 'thornWheel']],
 ];
+/** In the rain, lightning replaces everything that burns. */
+const STORM_SEED_OFFSET = 50021;
 
-function chunkPoolFor(levelNumber) {
+function chunkPoolFor(levelNumber, storm) {
   return CHUNK_UNLOCKS
     .filter(([minLevel]) => levelNumber >= minLevel)
-    .flatMap(([, chunks]) => chunks);
+    .flatMap(([, chunks]) => chunks)
+    .concat(storm ? ['lightning', 'lightning'] : [])
+    .filter((chunk) => !(storm && chunk === 'vents'));
 }
 
 /**
- * Builds the layout of regular level `n` (1-based).
+ * Builds the layout of regular level `n` (1-based), or its rainy version.
  * @returns a level definition, turned into live objects by instantiateLevel.
  */
-export function generateLevel(n) {
-  const r = createRandom(n * 7919 + 13);
+export function generateLevel(n, { storm = false } = {}) {
+  const r = createRandom(n * 7919 + 13 + (storm ? STORM_SEED_OFFSET : 0));
   const d = (n - 1) / (LAST_LEVEL - 1); // difficulty 0..1
   const between = (a, b) => Math.round(a + r() * (b - a));
 
@@ -131,7 +135,7 @@ export function generateLevel(n) {
         kind: 'moth', min: s + 100, max: s + len - 100,
         baseY: 285 - Math.round(r() * 20), amp: 25, speed: 60 + 40 * d,
       });
-      if (n >= 5) {
+      if (n >= 5 && !storm) {
         L.flyers.push({
           kind: 'ember', x: Math.round(s + len * 0.7), min: 150, max: 320, speed: 90 + 60 * d,
         });
@@ -172,6 +176,16 @@ export function generateLevel(n) {
         const vx = s + 150 + i * spacing;
         L.vents.push({ x: vx, offset: i * 0.8 });
         L.seeds.push([vx + 7, 190]);
+      }
+    },
+    // Lightning strikes marked spots in turn: wait for the flash, then run
+    lightning() {
+      const s = x, count = d > 0.75 ? 4 : 3, spacing = 165;
+      ground(200 + count * spacing);
+      for (let i = 0; i < count; i++) {
+        const bx = s + 160 + i * spacing;
+        L.vents.push({ kind: 'bolt', x: bx, offset: i * 0.75 });
+        L.seeds.push([bx + 7, 300]);
       }
     },
     // Spiked wheels swinging around a pivot; run under when they swing up
@@ -221,7 +235,7 @@ export function generateLevel(n) {
     },
   };
 
-  const pool = chunkPoolFor(n);
+  const pool = chunkPoolFor(n, storm);
   const count = 9 + Math.floor(n * 0.8);
   // Longer levels get two checkpoints, at a third and two thirds of the way
   const checkpointAfter = count >= 12

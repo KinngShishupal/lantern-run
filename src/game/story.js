@@ -60,7 +60,18 @@ export const STORIES = [
     ],
     outro: [
       { art: 'seeds', text: 'The Abyss Angler sinks into the gloom, and the brightest seed of all floats up into your hands.' },
-      { art: 'lanternLit', text: 'You carry it up Hollow Hill, and the Great Lantern blazes brighter than ever.' },
+      { art: 'lanternDark', text: 'You hurry it home to Hollow Hill, but rain comes hammering down, and no flame will catch in the wet.' },
+      { art: 'hero', text: 'This is no ordinary storm. Something is calling it, high up on Thunder Peak.' },
+    ],
+  },
+  {
+    intro: [
+      { art: 'hero', text: 'The path up Thunder Peak is slick with rain. You tuck your lantern under your cloak and climb.' },
+      { art: 'boss', text: 'Above the clouds circles the Storm Crow. It loves the dark, and it means to keep it.' },
+    ],
+    outro: [
+      { art: 'seeds', text: 'The Storm Crow folds its wings, the thunder rolls away, and the last seeds come drifting down with the rain.' },
+      { art: 'lanternLit', text: 'You carry them up Hollow Hill, and the Great Lantern blazes brighter than ever.' },
       { art: 'hero', text: 'The valley sleeps safe tonight, all thanks to one small lantern. The end.' },
     ],
   },

@@ -51,6 +51,12 @@ export const COLORS = {
   jelly: 'rgba(226, 150, 235, 0.85)',
   jellyGlow: 'rgba(226, 150, 235, 0.22)',
 
+  // Storm
+  rain: 'rgba(190, 215, 240, 0.5)',
+  cloud: '#171C28',
+  bolt: '#FFE98A',
+  boltGlow: 'rgba(255, 233, 138, 0.28)',
+
   // Hero
   heroSkin: '#FFD8B5',
   heroBlush: '#F4978E',
