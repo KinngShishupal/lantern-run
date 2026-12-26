@@ -1,10 +1,10 @@
 // Game rules: lives, timers and scoring.
 
 /**
- * TEMPORARY, for testing: every stage can be played from the level select.
- * Set to false to restore normal unlocking. Never applies to release builds.
+ * For testing: lets every stage be played from the level select. Set to true
+ * to skip the locks. Never applies to release builds.
  */
-export const UNLOCK_ALL_STAGES = __DEV__ && true;
+export const UNLOCK_ALL_STAGES = __DEV__ && false;
 
 /**
  * For testing: shows the "Update available" popup at launch, since Expo Go
