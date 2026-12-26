@@ -1,21 +1,38 @@
+import { memo } from 'react';
 import { View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 
 import { COLORS } from '../../../constants';
-import { GlowOrb } from '../primitives';
+import { SeedShape } from '../../art/SeedShape';
 import { LanternIcon } from './Player';
+
+/** The drawing never changes, so it isn't redone on every game tick. */
+const SeedArt = memo(function SeedArt() {
+  return (
+    <Svg width="100%" height="100%" viewBox="-15 -16 30 30">
+      <SeedShape />
+    </Svg>
+  );
+});
+
+/** Side of the seed's glow and drawing, in world units. */
+const SEED_ART_SIZE = 34;
 
 export function Seed({ S, seed }) {
   return (
-    <GlowOrb
-      S={S}
-      x={seed.x - 6}
-      y={seed.y - 6}
-      size={28}
-      coreSize={12}
-      glowColor={COLORS.glowSoft}
-      coreColor={COLORS.glow}
-    />
+    <View
+      style={{
+        position: 'absolute',
+        left: S(seed.x + (seed.w - SEED_ART_SIZE) / 2),
+        top: S(seed.y + (seed.h - SEED_ART_SIZE) / 2),
+        width: S(SEED_ART_SIZE),
+        height: S(SEED_ART_SIZE),
+        borderRadius: S(SEED_ART_SIZE / 2),
+        backgroundColor: COLORS.glowSoft,
+      }}
+    >
+      <SeedArt />
+    </View>
   );
 }
 

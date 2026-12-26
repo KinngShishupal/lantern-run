@@ -8,6 +8,7 @@ import Svg, { Circle, Defs, Ellipse, G, LinearGradient, Path, RadialGradient, Re
 
 import { COLORS } from '../../constants';
 import { createRandom } from '../../game/levels/random';
+import { SeedShape } from './SeedShape';
 
 export const SCENE = { w: 400, h: 240, groundY: 190 };
 
@@ -162,7 +163,9 @@ export function Scenery({ theme, seed = 1, seedGlows = 0, feature, menace = fals
         return (
           <G key={i}>
             <Circle cx={x} cy={y} r={11} fill={url('seedGlow')} />
-            <Circle cx={x} cy={y} r={3.5} fill={COLORS.glow} />
+            <G transform={`translate(${x} ${y}) scale(0.5)`}>
+              <SeedShape />
+            </G>
           </G>
         );
       })}

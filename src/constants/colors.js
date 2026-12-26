@@ -28,6 +28,8 @@ export const COLORS = {
   mushroomCapDark: '#8E3576',
   mushroomStem: '#EADFC8',
   mushroomMoss: '#6FA35A',
+  seed: '#D08A35',
+  seedDark: '#6E3F14',
   leaf: '#4E8A4A',
   leafLight: '#8CC76B',
   leafDark: '#2C5A35',
