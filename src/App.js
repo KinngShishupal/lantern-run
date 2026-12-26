@@ -1,5 +1,5 @@
-// Lantern Run — a 24-stage platformer in React Native (Expo).
-// 6 worlds, each with 3 levels and a boss. Collect glowing seeds, stomp
+// Lantern Run — a 20-stage platformer in React Native (Expo).
+// 5 worlds, each with 3 levels and a boss. Collect glowing seeds, stomp
 // beetles and moths, dodge spikes and embers, and beat each world's boss.
 
 import * as SplashScreen from 'expo-splash-screen';
@@ -8,8 +8,10 @@ import { StyleSheet, View } from 'react-native';
 
 import { initAds } from './ads/ads';
 import { StoryOverlay } from './components/story/StoryOverlay';
+import { UpdatePopup } from './components/overlays/UpdatePopup';
 import { COLORS } from './constants';
 import { storyId } from './game/story';
+import { useAppUpdate } from './hooks/useAppUpdate';
 import { useLandscapeLock } from './hooks/useLandscapeLock';
 import { useProgress } from './hooks/useProgress';
 import { GameScreen } from './screens/GameScreen';
@@ -28,6 +30,8 @@ export default function App() {
   const [screen, setScreen] = useState(SELECT);
   const [introDone, setIntroDone] = useState(false);
   const finishIntro = useCallback(() => setIntroDone(true), []);
+
+  const appUpdate = useAppUpdate(introDone && screen.name === 'select');
 
   useEffect(() => {
     if (progress.loaded) SplashScreen.hideAsync().catch(() => {});
@@ -66,16 +70,19 @@ export default function App() {
   }
 
   return (
-    <LevelSelectScreen
-      unlocked={progress.unlocked}
-      seenStories={progress.seenStories}
-      onSelect={(stage) => setScreen({ name: 'game', stage })}
-      onStory={(world) => {
-        // Replays the intro, plus the ending once the world's boss has fallen
-        const outroSeen = progress.seenStories.includes(storyId(world, 'outro'));
-        setScreen({ name: 'story', world, kinds: outroSeen ? ['intro', 'outro'] : ['intro'], step: 0 });
-      }}
-    />
+    <View style={styles.root}>
+      <LevelSelectScreen
+        unlocked={progress.unlocked}
+        seenStories={progress.seenStories}
+        onSelect={(stage) => setScreen({ name: 'game', stage })}
+        onStory={(world) => {
+          // Replays the intro, plus the ending once the world's boss has fallen
+          const outroSeen = progress.seenStories.includes(storyId(world, 'outro'));
+          setScreen({ name: 'story', world, kinds: outroSeen ? ['intro', 'outro'] : ['intro'], step: 0 });
+        }}
+      />
+      {appUpdate.offered && <UpdatePopup onUpdate={appUpdate.update} onLater={appUpdate.later} />}
+    </View>
   );
 }
 

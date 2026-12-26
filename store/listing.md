@@ -17,7 +17,7 @@ Lantern Run
 
 ## Short description (max 80)
 
-Carry your lantern through 24 night-time stages and bring the light home.
+Carry your lantern through 20 night-time stages and bring the light home.
 
 ## Full description (max 4000)
 
@@ -25,17 +25,16 @@ The Great Lantern on Hollow Hill has gone dark, and its light has scattered
 across the land as glowing seeds. You are the Lantern Keeper. Take your little
 lantern, gather the seeds, and bring the light home.
 
-Run, jump and swim through six hand-painted worlds:
+Run, jump and swim through five hand-painted worlds:
 
 • Night Garden: moss, mushrooms and a very grumpy Beetle Baron
 • Misty Marsh: crumbling ledges, hopping crickets and the ground-shaking Bog Toad
 • Moonlit Ridge: diving bats, swarms of moths and the Moth Queen
 • Ember Hollow: flame vents, thorn wheels and the blazing Ember King
 • Moonwater Lake: swim past jellyfish, coral and currents to the Abyss Angler
-• Thunder Peak: brave the rain, wind and lightning to face the Storm Crow
 
 Features
-• 24 stages: 18 levels and 6 boss fights, each boss with its own attacks,
+• 20 stages: 15 levels and 5 boss fights, each boss with its own attacks,
   a rage phase, and an arena that fights back
 • A story that unfolds between worlds
 • Bounce mushrooms, crumbling platforms, flame vents and spinning thorn wheels
@@ -43,7 +42,7 @@ Features
 • Checkpoints, a first-play tutorial, and simple touch controls
 • Unlock each stage by clearing the one before it, and replay any stage you've opened
 • Out of lives? Watch a short video to carry on from your last checkpoint
-• No in-app purchases, and you can play offline (only ads need internet)
+• No in-app purchases, and you can play offline (only ads and updates need internet)
 
 ## Category and tags
 

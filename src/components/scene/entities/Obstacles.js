@@ -1,7 +1,6 @@
 import { View } from 'react-native';
 
 import { COLORS, FLAME_HEIGHT, GROUND_Y } from '../../../constants';
-import { Lightning } from './Storm';
 
 const abs = (S, x, y, w, h) => ({ position: 'absolute', left: S(x), top: S(y), width: S(w), height: S(h) });
 
@@ -63,11 +62,6 @@ export function Mushroom({ S, solid }) {
 
 /** A grate in the ground that flickers, then erupts into a pillar of fire. */
 export function Vent({ S, vent }) {
-  if (vent.kind === 'bolt') return <Lightning S={S} vent={vent} />;
-  return <FlameVent S={S} vent={vent} />;
-}
-
-function FlameVent({ S, vent }) {
   const { x, w, phase, t } = vent;
   const flicker = Math.sin(t * 40) * 0.5 + 0.5;
   const flameH = phase === 'fire' ? FLAME_HEIGHT * (0.92 + flicker * 0.08) : phase === 'warn' ? 10 + flicker * 8 : 0;

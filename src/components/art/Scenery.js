@@ -64,22 +64,6 @@ function Underwater({ r }) {
   );
 }
 
-/** Clouds and slanting rain, in place of the stars and moon. */
-function Downpour({ r }) {
-  return (
-    <>
-      {[30, 110, 190, 270, 360].map((x, i) => (
-        <Ellipse key={x} cx={x} cy={4 + (i % 2) * 8} rx={62} ry={24} fill={COLORS.cloud} />
-      ))}
-      {Array.from({ length: 34 }, (_, i) => {
-        const x = r() * (SCENE.w + 40);
-        const y = 24 + r() * (SCENE.groundY - 40);
-        return <Path key={i} d={`M ${x} ${y} l -4 15`} stroke={COLORS.rain} strokeWidth={1.5} strokeLinecap="round" />;
-      })}
-    </>
-  );
-}
-
 /** The Great Lantern on its hill; `lit` blazes, unlit is a cold husk. */
 function GreatLantern({ lit, halo }) {
   const x = 200;
@@ -112,7 +96,7 @@ function GreatLantern({ lit, halo }) {
 
 /**
  * @param {object} props
- * @param {object} props.theme      world theme (sky, hillFar, hillNear, moss, underwater, rainy)
+ * @param {object} props.theme      world theme (sky, hillFar, hillNear, moss, underwater)
  * @param {number} [props.seed]     varies the stars and hills
  * @param {number} [props.seedGlows] glowing seeds scattered on the ground
  * @param {'lanternLit' | 'lanternDark'} [props.feature]
@@ -128,7 +112,6 @@ export function Scenery({ theme, seed = 1, seedGlows = 0, feature, menace = fals
   const moonY = 30 + r() * 30;
   const { groundY } = SCENE;
   const underwater = theme.underwater && !feature; // the lantern's hill is on dry land
-  const rainy = theme.rainy && feature !== 'lanternLit'; // the storm ends when it's lit
   return (
     <Svg
       style={[StyleSheet.absoluteFill, style]}
@@ -159,11 +142,9 @@ export function Scenery({ theme, seed = 1, seedGlows = 0, feature, menace = fals
       </Defs>
 
       <Rect x={0} y={0} width={SCENE.w} height={SCENE.h} fill={url('sky')} />
-      {underwater && <Underwater r={r} />}
-      {rainy && <Downpour r={r} />}
-      {!underwater && !rainy && <Stars r={r} count={40} />}
+      {underwater ? <Underwater r={r} /> : <Stars r={r} count={40} />}
       {menace && <Rect x={0} y={groundY * 0.35} width={SCENE.w} height={groundY * 0.65} fill={url('menace')} />}
-      {!feature && !underwater && !rainy && (
+      {!feature && !underwater && (
         <>
           <Circle cx={moonX} cy={moonY} r={34} fill={url('moonGlow')} />
           <Circle cx={moonX} cy={moonY} r={15} fill={COLORS.paper} />

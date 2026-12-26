@@ -6,6 +6,12 @@
  */
 export const UNLOCK_ALL_STAGES = __DEV__ && true;
 
+/**
+ * For testing: shows the "Update available" popup at launch, since Expo Go
+ * can't ask Google Play. Set to true to see it. Never applies to release builds.
+ */
+export const PREVIEW_UPDATE_POPUP = __DEV__ && false;
+
 export const START_LIVES = 3;
 export const RESPAWN_INVULNERABILITY = 1.5; // seconds
 /** After watching a video for an extra life: a little longer, to get your bearings. */

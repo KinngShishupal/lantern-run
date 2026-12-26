@@ -33,14 +33,6 @@ export const WATER = {
   stompBounce: 0.55, // stomps bounce less than in air
 };
 
-/** Rainy stages: wet ground and gusts of wind. */
-export const STORM = {
-  groundAcceleration: 5, // slippery, compared with ACCELERATION
-  gustEvery: 7, // seconds
-  gustLength: 2.6,
-  gustSpeed: 80, // how much a gust speeds up or slows a jump, at most
-};
-
 /** Upward bounce after stomping, as a fraction of JUMP_VELOCITY. */
 export const STOMP_BOUNCE = 0.6;
 export const BOSS_STOMP_BOUNCE = 0.75;

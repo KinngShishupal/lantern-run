@@ -40,12 +40,9 @@ export function flash(g, color, duration, strength = 0.6) {
   g.flash = { color, time: duration, duration, strength };
 }
 
-/**
- * Embers or bubbles drifting up from the ground, for levels with an `ambient`
- * config. It can override any particle setting, plus the `rate` per second.
- */
-function spawnAmbient(g, dt, { rate = 10, ...particle }) {
-  if (Math.random() > dt * rate) return;
+/** Embers drifting up from the ground, for arenas with an `ambient` config. */
+function spawnAmbient(g, dt, colors) {
+  if (Math.random() > dt * 10) return;
   spawnParticles(g, {
     x: g.camX + Math.random() * AMBIENT_SPAN,
     y: GROUND_Y - 2,
@@ -56,7 +53,7 @@ function spawnAmbient(g, dt, { rate = 10, ...particle }) {
     life: 2.4,
     size: 4,
     gravity: -30,
-    ...particle,
+    colors,
   });
 }
 
@@ -66,7 +63,7 @@ export function updateEffects(g, dt) {
     g.flash.time -= dt;
     if (g.flash.time <= 0) g.flash = null;
   }
-  if (level.ambient) spawnAmbient(g, dt, level.ambient);
+  if (level.ambient) spawnAmbient(g, dt, level.ambient.colors);
 
   const list = level.particles;
   for (let i = list.length - 1; i >= 0; i--) {

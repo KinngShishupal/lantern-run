@@ -24,7 +24,6 @@ import { collectHearts, collectSeeds, updateCheckpoints } from './pickups';
 import { applyPlayerInput, movePlayer, updateMovers } from './player';
 import { throwSparks, updateSparks } from './sparks';
 import { applyCurrents, applySwimInput, keepBelowSurface } from './swimming';
-import { updateStorm } from './storm';
 
 /** Puts the player back at the last checkpoint, briefly safe from harm. */
 function respawn(g, invulnerability) {
@@ -78,16 +77,15 @@ export function stepGame(g, input, dt, emit) {
   }
 
   const p = g.player;
-  const { solids, spikes, goal, width, water, currents, storm } = g.level;
+  const { solids, spikes, goal, width, water, currents } = g.level;
 
-  if (storm) updateStorm(storm, dt);
   updateMovers(solids, p, dt);
   updateTerrain(solids, p, dt);
   if (water) {
     applySwimInput(p, input, dt, emit);
     applyCurrents(p, currents, dt);
   } else {
-    applyPlayerInput(p, input, dt, emit, storm);
+    applyPlayerInput(p, input, dt, emit);
   }
   movePlayer(p, solids, width, dt);
   if (water) keepBelowSurface(p);

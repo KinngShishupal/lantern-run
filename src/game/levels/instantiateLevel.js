@@ -2,7 +2,6 @@ import {
   BAT_SIZE,
   BEETLE_SIZE,
   CHECKPOINT_SIZE,
-  COLORS,
   EMBER_SIZE,
   FISH_SIZE,
   GOAL_SIZE,
@@ -17,7 +16,6 @@ import {
   VENT_WIDTH,
   WHEEL_SIZE,
 } from '../../constants';
-import { createStorm } from '../engine/storm';
 
 /** Evenly spaced parallax hills whose radii cycle through a few sizes. */
 function makeHills(worldWidth, start, spacing, baseRadius, step, variants) {
@@ -41,16 +39,8 @@ function instantiateFlyer(f, i) {
   return f.baseY != null ? { ...base, x: f.min, y: f.baseY } : { ...base, y: f.y ?? f.min };
 }
 
-/** Raindrops splashing off the ground. */
-const splashes = (rain) => ({
-  colors: [COLORS.bubble], rate: 14 + 26 * rain, speed: 110, gravity: 520, life: 0.35, size: 3, spread: 1.8,
-});
-
-/**
- * Turns a level definition into fresh, mutable game objects.
- * @param {number | null} [rain] how hard it rains, 0..1, or null for dry stages
- */
-export function instantiateLevel(def, theme, rain = null) {
+/** Turns a level definition into fresh, mutable game objects. */
+export function instantiateLevel(def, theme) {
   const { goalX } = def;
   return {
     width: def.width,
@@ -80,7 +70,7 @@ export function instantiateLevel(def, theme, rain = null) {
       facing: -1, timer: 1 + i * 0.6, mouth: 0, dead: false,
     })),
     vents: (def.vents ?? []).map((v) => ({
-      kind: v.kind, x: v.x, y: GROUND_Y - 6, w: VENT_WIDTH, h: 6, t: v.offset, phase: 'idle', dormant: !!v.dormant,
+      x: v.x, y: GROUND_Y - 6, w: VENT_WIDTH, h: 6, t: v.offset, phase: 'idle', dormant: !!v.dormant,
     })),
     wheels: (def.wheels ?? []).map((w) => ({
       ...w,
@@ -96,8 +86,7 @@ export function instantiateLevel(def, theme, rain = null) {
     shockwaves: [],
     firePatches: [],
     particles: [],
-    ambient: def.ambient ?? (rain != null ? splashes(rain) : null),
-    storm: rain != null ? createStorm(rain) : null,
+    ambient: def.ambient ?? null,
     lava: !!def.lava,
     water: !!def.water,
     currents: (def.currents ?? []).map((c) => ({ ...c, t: 0 })),

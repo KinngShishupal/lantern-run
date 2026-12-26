@@ -9,14 +9,11 @@
 //   phase2   overrides merged in when the boss drops to half health
 //   phase3   { at, banner, ...overrides } a final phase at `at` hp
 //   fireTrail true                     charges leave burning ground behind
-//   look     'ember' | 'angler' | 'crow'  special art; 'ember' also sheds embers and meteors
+//   look     'ember' | 'angler'         fiery art, embers and meteors, or a deep-sea fish
 //   diveSpeed, riseSpeed, burstSpeed    slower dives, climbs and bursts, e.g. underwater
 //   holdFireRange                       won't shoot while the player is this close
 //
 // `water: true` makes every stage in the world a swimming stage.
-// `rain: [level 1, 2, 3, boss]` makes them rainy, from 0 (drizzle) to 1 (downpour).
-// `firstLevel` picks the difficulty its levels start at, if not counting on from
-// the world before. `levelHint` and `bossHint` show under the stage title.
 
 export const WORLDS = [
   {
@@ -81,9 +78,6 @@ export const WORLDS = [
     name: 'Moonwater Lake',
     arena: 'deep',
     water: true,
-    firstLevel: 1,
-    levelHint: 'Tap or hold Jump to swim up',
-    bossHint: 'Swim above it and sink onto its head',
     theme: { sky: '#0F3D5C', hillFar: '#164E70', hillNear: '#1E6185', moss: '#E3CE94', underwater: true },
     boss: {
       name: 'Abyss Angler', type: 'fly', color: '#4A8FA3', dark: '#1D4254', look: 'angler',
@@ -93,21 +87,6 @@ export const WORLDS = [
         swoopEvery: 3, slam: true, shootEvery: 3.2, shot: ['spread', 'burst'], burstSpeed: 120,
         minions: { kind: 'fish', every: 6, max: 2 },
       },
-    },
-  },
-  {
-    name: 'Thunder Peak',
-    arena: 'peak',
-    rain: [0.2, 0.55, 1, 1],
-    firstLevel: 8,
-    levelHint: 'Wet ground is slippery. Run when it glows: lightning!',
-    theme: { sky: '#232B3A', hillFar: '#2F3A4D', hillNear: '#3C4A60', moss: '#5F8F73', rainy: true },
-    boss: {
-      name: 'Storm Crow', type: 'fly', color: '#6474A0', dark: '#414E78', look: 'crow',
-      w: 92, h: 52, hp: 6, speed: 85, hoverY: 95, swoopEvery: 3.4,
-      shootEvery: 3, shot: 'aim', shotSpeed: 190,
-      // Enraging also wakes the arena's lightning
-      phase2: { swoopEvery: 2.8, shootEvery: 3, shot: ['rain', 'spread'], shotSpeed: 180 },
     },
   },
 ];

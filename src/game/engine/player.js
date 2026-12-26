@@ -11,7 +11,6 @@ import {
   MAX_FALL_SPEED,
   MOVE_SPEED,
   SHORT_HOP_GRAVITY_MULTIPLIER,
-  STORM,
 } from '../../constants';
 import { overlaps } from './collision';
 import { GAME_EVENTS } from './events';
@@ -29,16 +28,11 @@ export function updateMovers(solids, p, dt) {
   }
 }
 
-/**
- * Running, jumping (with coyote time + input buffering) and gravity. In a
- * `storm` the ground is slippery and gusts push the player in mid-air.
- */
-export function applyPlayerInput(p, input, dt, emit, storm = null) {
+/** Running, jumping (with coyote time + input buffering) and gravity. */
+export function applyPlayerInput(p, input, dt, emit) {
   const dir = (input.right ? 1 : 0) - (input.left ? 1 : 0);
   if (dir !== 0) p.facing = dir;
-  const wind = storm && !p.onGround ? storm.gust : 0;
-  const grip = storm && p.onGround ? STORM.groundAcceleration : ACCELERATION;
-  p.vx += (dir * MOVE_SPEED + wind - p.vx) * Math.min(1, grip * dt);
+  p.vx += (dir * MOVE_SPEED - p.vx) * Math.min(1, ACCELERATION * dt);
 
   const jumpPressed = input.jump && !input.jumpHeldLast;
   input.jumpHeldLast = input.jump;

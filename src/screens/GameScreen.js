@@ -9,7 +9,6 @@ import { BossDefeatedBanner, BossEnragedBanner, StageTitleBanner } from '../comp
 import { StageOverlay } from '../components/overlays/StageOverlay';
 import { TutorialPrompt } from '../components/overlays/TutorialPrompt';
 import { Background } from '../components/scene/Background';
-import { Rain, WindStreaks } from '../components/scene/entities/Storm';
 import { WaterTint } from '../components/scene/entities/Water';
 import { WorldLayer } from '../components/scene/WorldLayer';
 import { StoryOverlay } from '../components/story/StoryOverlay';
@@ -112,8 +111,6 @@ export function GameScreen({ startStage = 0, seenStories = [], onStorySeen, onSt
           <WorldLayer S={S} level={level} player={player} camX={game.camX} viewWidth={viewWidth} />
         </View>
         {level.water && <WaterTint S={S} />}
-        {level.storm && <Rain S={S} storm={level.storm} viewWidth={viewWidth} camX={game.camX} />}
-        {level.storm && <WindStreaks S={S} storm={level.storm} viewWidth={viewWidth} />}
         {boss?.inferno && !boss.dead && <InfernoTint t={boss.t} />}
         {game.flash && <ScreenFlash flash={game.flash} />}
 
