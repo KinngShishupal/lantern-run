@@ -9,7 +9,7 @@ const MOVE_DISTANCE = 100; // world units to walk before "move" counts
  * @typedef {object} TutorialStep
  * @property {string} id
  * @property {{ touch: string, keys: string }} text  prompt per input method
- * @property {'move' | 'throw' | 'jump' | null} highlight      touch pad to highlight
+ * @property {'move' | 'jump' | null} highlight      touch pad to highlight
  * @property {string} [completeOn]                   GAME_EVENTS value that finishes it
  * @property {(game: object) => boolean} [isComplete] checked every tick
  * @property {number} [duration]                     seconds before it finishes on its own
@@ -46,15 +46,6 @@ export const TUTORIAL_STEPS = [
     },
     highlight: 'jump',
     completeOn: GAME_EVENTS.glide,
-  },
-  {
-    id: 'throw',
-    text: {
-      touch: 'Tap Throw to throw your lantern. Seeds give you more throws!',
-      keys: 'Press X or F to throw your lantern. Seeds give you more throws!',
-    },
-    highlight: 'throw',
-    completeOn: GAME_EVENTS.throwSpark,
   },
   {
     id: 'goal',

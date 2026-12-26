@@ -38,6 +38,7 @@ Features
   a rage phase, and an arena that fights back
 • A story that unfolds between worlds
 • Bounce mushrooms, crumbling platforms, flame vents and spinning thorn wheels
+• Find hidden lanterns in every stage: each one gives you 3 throws at your enemies
 • Stomp beetles, crickets, bats and spitting plants
 • Checkpoints, a first-play tutorial, and simple touch controls
 • Unlock each stage by clearing the one before it, and replay any stage you've opened
@@ -85,7 +86,7 @@ https://developers.google.com/admob/android/privacy/play-data-disclosure
   game shows it at start-up where the law requires it
 
 What the app stores, only on the device: stages unlocked, which story scenes were
-shown, and whether the tutorial was seen. This never leaves the device.
+shown, and whether the tutorial and throwing hint were seen. This never leaves the device.
 
 ## Privacy policy
 
@@ -99,7 +100,7 @@ page or a GitHub Gist) and paste its link into Play Console.
 >
 > The game saves a small amount of progress data on your device only: which
 > stages you've unlocked, which story scenes you've seen, and whether you've
-> completed the tutorial. This progress never leaves your device, and you can delete
+> seen the tutorial and the throwing hint. This progress never leaves your device, and you can delete
 > it at any time by clearing the app's storage or uninstalling the app.
 >
 > The game shows ads from Google AdMob. To provide and measure ads and prevent

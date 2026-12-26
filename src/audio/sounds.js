@@ -5,6 +5,7 @@ import { createAudioPlayer, setAudioModeAsync } from 'expo-audio';
 
 const EFFECTS = {
   jump: require('../../assets/sounds/jump.wav'),
+  throw: require('../../assets/sounds/throw.wav'),
   seed: require('../../assets/sounds/seed.wav'),
   stomp: require('../../assets/sounds/stomp.wav'),
   hurt: require('../../assets/sounds/hurt.wav'),

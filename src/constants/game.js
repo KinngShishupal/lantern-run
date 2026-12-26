@@ -19,10 +19,12 @@ export const REVIVE_INVULNERABILITY = 3;
 export const STAGE_BANNER_TIME = 2.2; // seconds
 export const BOSS_DEFEAT_DELAY = 1.6; // seconds before the stage clears
 
-/** The lantern the player throws. Each throw uses a spark; seeds refill them. */
+/**
+ * The lantern the player throws, once they've found a throw power. Each throw
+ * uses a spark, and the power is gone when they run out.
+ */
 export const SPARK = {
-  start: 3, // at the start of a stage
-  max: 9,
+  perPower: 3, // throws from each power picked up; they add up
   speed: 460,
   life: 0.8, // seconds, so a range of about 370
   cooldown: 0.35, // the hand is empty until a new lantern appears

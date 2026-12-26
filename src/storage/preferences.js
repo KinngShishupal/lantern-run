@@ -1,10 +1,11 @@
 // Small persisted flags and progress. Storage errors are non-fatal: the worst
-// case is showing the tutorial or a story again, or starting from World 1-1.
+// case is showing the tutorial, a hint or a story again, or starting from World 1-1.
 
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const KEYS = {
   tutorialSeen: 'lanternRun.tutorialSeen.v1',
+  throwHintSeen: 'lanternRun.throwHintSeen.v1',
   unlockedStage: 'lanternRun.unlockedStage.v1',
   storiesSeen: 'lanternRun.storiesSeen.v1',
 };
@@ -20,6 +21,21 @@ export async function hasSeenTutorial() {
 export async function markTutorialSeen() {
   try {
     await AsyncStorage.setItem(KEYS.tutorialSeen, 'true');
+  } catch {}
+}
+
+/** Whether throwing was already explained, on the first lantern picked up. */
+export async function hasSeenThrowHint() {
+  try {
+    return (await AsyncStorage.getItem(KEYS.throwHintSeen)) === 'true';
+  } catch {
+    return false;
+  }
+}
+
+export async function markThrowHintSeen() {
+  try {
+    await AsyncStorage.setItem(KEYS.throwHintSeen, 'true');
   } catch {}
 }
 

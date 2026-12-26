@@ -1,4 +1,4 @@
-import { AIR_JUMPS, GAME_STATUS, PLAYER_SIZE, SPARK, STAGE_BANNER_TIME } from '../../constants';
+import { AIR_JUMPS, GAME_STATUS, PLAYER_SIZE, STAGE_BANNER_TIME } from '../../constants';
 import { buildStage } from '../levels/stages';
 
 export function createPlayer(spawn) {
@@ -35,7 +35,7 @@ export function createGame(stageIndex, score, lives) {
     score,
     stageStartScore: score,
     lives,
-    sparks: SPARK.start,
+    sparks: 0, // throws left, from the throw powers found in this stage
     status: GAME_STATUS.playing,
     banner: STAGE_BANNER_TIME,
     bossDown: 0, // countdown after a boss is beaten

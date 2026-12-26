@@ -16,6 +16,7 @@ export const FISH_SIZE = { w: 34, h: 22 };
 export const JELLY_SIZE = { w: 28, h: 34 };
 export const SEED_SIZE = 16;
 export const HEART_SIZE = 22;
+export const THROW_POWER_SIZE = 26;
 export const SHOT_SIZE = 16;
 export const SPIKE_HEIGHT = 14;
 export const CHECKPOINT_SIZE = { w: 16, h: 60 };

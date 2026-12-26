@@ -3,6 +3,7 @@ import Svg, { Path } from 'react-native-svg';
 
 import { COLORS } from '../../../constants';
 import { GlowOrb } from '../primitives';
+import { LanternIcon } from './Player';
 
 export function Seed({ S, seed }) {
   return (
@@ -31,6 +32,28 @@ export function Heart({ S, heart }) {
         />
       </Svg>
     </View>
+  );
+}
+
+/** The throw power: a lantern bobbing in a pulsing, ringed glow. */
+export function ThrowPower({ S, power }) {
+  const cx = power.x + power.w / 2;
+  const cy = power.y + power.h / 2 + Math.sin(power.t * 3) * 3;
+  const ring = 44 + Math.sin(power.t * 5) * 4;
+  const box = (size) => ({
+    position: 'absolute', left: S(cx - size / 2), top: S(cy - size / 2), width: S(size), height: S(size),
+  });
+  return (
+    <>
+      <View
+        style={[box(ring), {
+          borderRadius: S(ring / 2), borderWidth: S(2), borderColor: COLORS.glow, backgroundColor: COLORS.glowSoft,
+        }]}
+      />
+      <View style={box(30)}>
+        <LanternIcon />
+      </View>
+    </>
   );
 }
 

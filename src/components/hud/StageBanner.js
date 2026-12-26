@@ -1,6 +1,6 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { Platform, StyleSheet, Text, View } from 'react-native';
 
-import { COLORS } from '../../constants';
+import { COLORS, SPARK } from '../../constants';
 
 const FADE_OUT_TIME = 0.5;
 
@@ -12,6 +12,18 @@ export function StageTitleBanner({ stage, timeLeft, isFinal }) {
       <Text style={[styles.small, isFinal && styles.final]}>{isFinal ? 'FINAL BOSS' : stage.label}</Text>
       <Text style={styles.big}>{stage.name}</Text>
       {stage.hint && <Text style={styles.hint}>{stage.hint}</Text>}
+    </View>
+  );
+}
+
+/** Explains throwing, the first time a lantern is picked up. */
+export function ThrowHintBanner() {
+  return (
+    <View pointerEvents="none" style={styles.banner}>
+      <Text style={styles.big}>Lantern Throw!</Text>
+      <Text style={styles.hint}>
+        {Platform.OS === 'web' ? 'Press X or F' : 'Tap Throw'} to hit enemies. Each lantern gives {SPARK.perPower} throws
+      </Text>
     </View>
   );
 }

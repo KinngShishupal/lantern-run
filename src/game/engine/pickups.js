@@ -16,14 +16,25 @@ export function updateCheckpoints(g, emit) {
   }
 }
 
-/** Seeds score points and refill the lantern's sparks. */
+/** Seeds score points. */
 export function collectSeeds(g, emit) {
   for (const seed of g.level.seeds) {
     if (seed.taken || !overlaps(g.player, seed)) continue;
     seed.taken = true;
     g.score += SCORE.seed;
-    g.sparks = Math.min(SPARK.max, g.sparks + 1);
     emit(GAME_EVENTS.seed);
+  }
+}
+
+/** Each throw power gives a few throws, on top of any left over. */
+export function collectThrowPowers(g, dt, emit) {
+  for (const power of g.level.throwPowers) {
+    if (power.taken) continue;
+    power.t += dt;
+    if (!overlaps(g.player, power)) continue;
+    power.taken = true;
+    g.sparks += SPARK.perPower;
+    emit(GAME_EVENTS.throwPower);
   }
 }
 

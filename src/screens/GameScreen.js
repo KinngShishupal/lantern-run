@@ -5,7 +5,7 @@ import { COLORS, CONTROLS_HEIGHT, GAME_STATUS, MIN_GAME_HEIGHT, WORLD_HEIGHT } f
 import { TouchControls } from '../components/controls/TouchControls';
 import { BossHealthBar } from '../components/hud/BossHealthBar';
 import { Hud } from '../components/hud/Hud';
-import { BossDefeatedBanner, BossEnragedBanner, StageTitleBanner } from '../components/hud/StageBanner';
+import { BossDefeatedBanner, BossEnragedBanner, StageTitleBanner, ThrowHintBanner } from '../components/hud/StageBanner';
 import { StageOverlay } from '../components/overlays/StageOverlay';
 import { TutorialPrompt } from '../components/overlays/TutorialPrompt';
 import { Background } from '../components/scene/Background';
@@ -19,6 +19,7 @@ import { useGameLoop } from '../hooks/useGameLoop';
 import { useGameStore } from '../hooks/useGameStore';
 import { useKeyboardControls } from '../hooks/useKeyboardControls';
 import { useSounds } from '../hooks/useSounds';
+import { useThrowHint } from '../hooks/useThrowHint';
 import { useTutorial } from '../hooks/useTutorial';
 
 /** Full-screen color flash, fading out. */
@@ -70,6 +71,7 @@ export function GameScreen({ startStage = 0, seenStories = [], onStorySeen, onSt
   useGameLoop(tick);
   useKeyboardControls(store, storyRef);
   const tutorial = useTutorial(store);
+  const throwHint = useThrowHint(store);
   useEffect(() => {
     store.setViewWidth(viewWidth);
   }, [store, viewWidth]);
@@ -133,6 +135,9 @@ export function GameScreen({ startStage = 0, seenStories = [], onStorySeen, onSt
           />
         )}
         {playing && boss?.enrageBanner > 0 && <BossEnragedBanner boss={boss} />}
+        {playing && throwHint && !(game.banner > 0 || game.bossDown > 0 || boss?.enrageBanner > 0) && (
+          <ThrowHintBanner />
+        )}
         {playing && game.bossDown > 0 && <BossDefeatedBanner stage={stage} />}
         {tutorialStep && (
           <TutorialPrompt

@@ -4,25 +4,27 @@ import { COLORS, CONTROLS_HEIGHT, TOUCH_ZONES } from '../../constants';
 
 const PAD_SIZE = 84;
 const JUMP_WIDTH = 110;
-/** Jump and throw sit side by side in the right corner. */
-const PAD_GAP = 16;
+/** Throw and jump sit side by side, well apart, with jump in the right corner. */
+const PAD_GAP = 40;
+/** How far outside its drawn edge the throw pad still reacts. */
+const THROW_SLOP = 8;
 const EDGE_MARGIN = 0.03; // of the screen width
 
 /**
  * Multi-touch pad strip. The whole strip is the touch surface: the left
- * zones steer, then comes jump, with throw at the far right, so fingers don't need to hit the
- * drawn pads exactly. `highlight` ('move' | 'throw' | 'jump') outlines
- * pads for the tutorial; `sparks` is how many throws are left.
+ * zones steer, then comes throw, with jump at the far right, so fingers don't need to hit the
+ * drawn pads exactly. `highlight` ('move' | 'jump') outlines pads for the
+ * tutorial. The throw pad only shows while there are throws left (`sparks`);
+ * jump doesn't move, so it's always under the same thumb.
  */
 export function TouchControls({ screenWidth, onInputChange, sparks = 0, highlight = null }) {
   const moveStyle = highlight === 'move' && styles.highlighted;
-  const throwStyle = highlight === 'throw' && styles.highlighted;
   const jumpStyle = highlight === 'jump' && styles.highlighted;
 
-  const throwRight = screenWidth * EDGE_MARGIN;
-  const jumpRight = throwRight + PAD_SIZE + PAD_GAP;
-  // Touches switch from jump to throw halfway between the two pads
-  const throwStart = screenWidth - jumpRight + PAD_GAP / 2;
+  const jumpRight = screenWidth * EDGE_MARGIN;
+  const throwRight = jumpRight + JUMP_WIDTH + PAD_GAP;
+  // Taps between the two pads jump: a missed jump costs more than a missed throw
+  const throwEnd = screenWidth - throwRight + THROW_SLOP;
 
   const handleTouches = (e) => {
     const controls = { left: false, right: false, throw: false, jump: false };
@@ -30,8 +32,8 @@ export function TouchControls({ screenWidth, onInputChange, sparks = 0, highligh
       const fx = touch.pageX / screenWidth;
       if (fx < TOUCH_ZONES.leftEnd) controls.left = true;
       else if (fx < TOUCH_ZONES.rightEnd) controls.right = true;
-      else if (touch.pageX > throwStart) controls.throw = true;
-      else if (fx > TOUCH_ZONES.jumpStart) controls.jump = true;
+      else if (touch.pageX > throwEnd) controls.jump = true;
+      else if (fx > TOUCH_ZONES.actionStart) controls.throw = true;
     }
     onInputChange(controls);
   };
@@ -51,10 +53,12 @@ export function TouchControls({ screenWidth, onInputChange, sparks = 0, highligh
         <View style={[styles.pad, moveStyle, { left: screenWidth * 0.25 }]}>
           <Text style={styles.padText}>▶</Text>
         </View>
-        <View style={[styles.pad, throwStyle, sparks <= 0 && styles.empty, { right: throwRight }]}>
-          <Text style={styles.throwText}>Throw</Text>
-          <Text style={styles.sparkCount}>✦ {sparks}</Text>
-        </View>
+        {sparks > 0 && (
+          <View style={[styles.pad, { right: throwRight }]}>
+            <Text style={styles.throwText}>Throw</Text>
+            <Text style={styles.sparkCount}>✦ {sparks}</Text>
+          </View>
+        )}
         <View style={[styles.pad, styles.jumpPad, jumpStyle, { right: jumpRight }]}>
           <Text style={[styles.padText, styles.jumpText]}>Jump</Text>
         </View>
@@ -80,7 +84,6 @@ const styles = StyleSheet.create({
   padText: { color: COLORS.paper, fontSize: 24, fontWeight: '900' },
   throwText: { color: COLORS.paper, fontSize: 17, fontWeight: '900' },
   sparkCount: { color: COLORS.glow, fontSize: 16, fontWeight: '800' },
-  empty: { opacity: 0.45 },
   jumpText: { color: COLORS.ink },
   highlighted: { borderWidth: 4, borderColor: COLORS.paper },
 });

@@ -128,6 +128,19 @@ function Lantern({ angle }) {
   );
 }
 
+/** The lantern on its own, filling its parent. */
+export function LanternIcon() {
+  return (
+    <Svg
+      width="100%"
+      height="100%"
+      viewBox={`${HAND.x - THROWN.canvas / 2} ${HAND.y - 1} ${THROWN.canvas} ${THROWN.canvas}`}
+    >
+      <LanternShape />
+    </Svg>
+  );
+}
+
 /** Side of the thrown lantern's square drawing, in canvas and world units. */
 const THROWN = { canvas: 18, size: 26, glow: 44 };
 
@@ -142,13 +155,7 @@ export function ThrownLantern({ S, spark }) {
     <>
       <View style={[box(THROWN.glow), { borderRadius: S(THROWN.glow / 2), backgroundColor: COLORS.glowSoft }]} />
       <View style={[box(THROWN.size), { transform: [{ rotate: `${spark.angle}rad` }] }]}>
-        <Svg
-          width="100%"
-          height="100%"
-          viewBox={`${HAND.x - THROWN.canvas / 2} ${HAND.y - 1} ${THROWN.canvas} ${THROWN.canvas}`}
-        >
-          <LanternShape />
-        </Svg>
+        <LanternIcon />
       </View>
     </>
   );

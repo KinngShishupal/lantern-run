@@ -20,7 +20,7 @@ import {
 import { GAME_EVENTS } from './events';
 import { createPlayer } from './gameState';
 import { bounceOnMushrooms, updateTerrain, updateVents, updateWheels } from './obstacles';
-import { collectHearts, collectSeeds, updateCheckpoints } from './pickups';
+import { collectHearts, collectSeeds, collectThrowPowers, updateCheckpoints } from './pickups';
 import { applyPlayerInput, movePlayer, updateMovers } from './player';
 import { throwSparks, updateSparks } from './sparks';
 import { applyCurrents, applySwimInput, keepBelowSurface } from './swimming';
@@ -101,6 +101,7 @@ export function stepGame(g, input, dt, emit) {
   updateCheckpoints(g, emit);
   collectSeeds(g, emit);
   collectHearts(g, emit);
+  collectThrowPowers(g, dt, emit);
   throwSparks(g, input, dt, emit);
   updateSparks(g, dt, emit);
 

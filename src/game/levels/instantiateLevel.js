@@ -13,6 +13,7 @@ import {
   SEED_SIZE,
   SPIKE_HEIGHT,
   SPITTER_SIZE,
+  THROW_POWER_SIZE,
   VENT_WIDTH,
   WHEEL_SIZE,
 } from '../../constants';
@@ -39,9 +40,38 @@ function instantiateFlyer(f, i) {
   return f.baseY != null ? { ...base, x: f.min, y: f.baseY } : { ...base, y: f.y ?? f.min };
 }
 
+/**
+ * Throw powers per stage. The part of the stage between `from` and `to` (as
+ * fractions of its width) is split evenly, and each stretch hides one.
+ */
+const LEVEL_POWERS = { count: 3, from: 0.1, to: 0.9 };
+const BOSS_POWERS = { count: 2, from: 0, to: 1 };
+
+/**
+ * Swaps random seeds for throw powers, somewhere new on every visit. Seeds are
+ * always within reach, so the powers are too.
+ */
+function hideThrowPowers(seeds, def) {
+  const { count, from, to } = def.boss ? BOSS_POWERS : LEVEL_POWERS;
+  const stretch = (def.width * (to - from)) / count;
+  const spots = Array.from({ length: count }, (_, i) => {
+    const start = def.width * from + i * stretch;
+    const nearby = seeds.filter((s) => s.x >= start && s.x < start + stretch);
+    return nearby[Math.floor(Math.random() * nearby.length)];
+  }).filter(Boolean);
+  const inset = (THROW_POWER_SIZE - SEED_SIZE) / 2;
+  return {
+    seeds: seeds.filter((s) => !spots.includes(s)),
+    throwPowers: spots.map((s) => ({
+      x: s.x - inset, y: s.y - inset, w: THROW_POWER_SIZE, h: THROW_POWER_SIZE, t: 0, taken: false,
+    })),
+  };
+}
+
 /** Turns a level definition into fresh, mutable game objects. */
 export function instantiateLevel(def, theme) {
   const { goalX } = def;
+  const allSeeds = def.seeds.map(([x, y]) => ({ x, y, w: SEED_SIZE, h: SEED_SIZE, taken: false }));
   return {
     width: def.width,
     theme,
@@ -51,7 +81,7 @@ export function instantiateLevel(def, theme) {
     })),
     solids: def.solids.map(instantiateSolid),
     spikes: def.spikes.map((s) => ({ x: s.x, y: GROUND_Y - SPIKE_HEIGHT, w: s.w, h: SPIKE_HEIGHT })),
-    seeds: def.seeds.map(([x, y]) => ({ x, y, w: SEED_SIZE, h: SEED_SIZE, taken: false })),
+    ...hideThrowPowers(allSeeds, def), // seeds and throwPowers
     hearts: (def.hearts ?? []).map(([x, y]) => ({ x, y, w: HEART_SIZE, h: HEART_SIZE, taken: false })),
     beetles: def.beetles.map((b) => ({
       ...b, y: GROUND_Y - BEETLE_SIZE.h, ...BEETLE_SIZE, dir: 1, dead: false,

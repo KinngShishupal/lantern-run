@@ -1,6 +1,6 @@
 // The thrown lantern: it spins through the air, defeats small enemies and
 // shatters on walls, embers and bosses. Each throw costs one spark, and
-// collected seeds refill them.
+// sparks only come from throw powers.
 
 import { COLORS, GROUND_Y, SCORE, SPARK } from '../../constants';
 import { overlaps } from './collision';
