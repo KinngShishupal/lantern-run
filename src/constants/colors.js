@@ -24,7 +24,13 @@ export const COLORS = {
   crumble: '#A08E7C',
   crumbleDark: '#6E5F53',
   mushroomCap: '#D65DB1',
+  mushroomCapLight: '#F28CD0',
+  mushroomCapDark: '#8E3576',
   mushroomStem: '#EADFC8',
+  mushroomMoss: '#6FA35A',
+  leaf: '#4E8A4A',
+  leafLight: '#8CC76B',
+  leafDark: '#2C5A35',
   vent: '#2A2238',
   flameCore: '#FFF3C4',
 
